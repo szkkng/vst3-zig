@@ -40,6 +40,7 @@ const TypePair = struct { c: type, zig: type };
 fn compare(comptime CType: type, comptime ZigType: type, comptime parents: []const TypePair) void {
     if (CType == ZigType) return;
     if (CType == c_char and (ZigType == u8 or ZigType == i8)) return;
+    if (CType == i16 and ZigType == u16) return;
 
     const c = @typeInfo(CType);
     const zig = @typeInfo(ZigType);
