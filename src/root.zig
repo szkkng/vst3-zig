@@ -5,6 +5,8 @@ pub const TUID = @import("base/funknown.zig").TUID;
 pub const inlineUid = @import("base/funknown.zig").inlineUid;
 pub const FUnknown = @import("base/funknown.zig").FUnknown;
 
+pub const IBStream = @import("base/ibstream.zig").IBStream;
+
 pub const IPluginBase = @import("base/ipluginbase.zig").IPluginBase;
 pub const PFactoryInfo = @import("base/ipluginbase.zig").PFactoryInfo;
 pub const PClassInfo = @import("base/ipluginbase.zig").PClassInfo;
