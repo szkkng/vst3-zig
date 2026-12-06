@@ -6,3 +6,4 @@ pub const inlineUid = @import("base/funknown.zig").inlineUid;
 pub const FUnknown = @import("base/funknown.zig").FUnknown;
 
 pub const IPluginBase = @import("base/ipluginbase.zig").IPluginBase;
+pub const PFactoryInfo = @import("base/ipluginbase.zig").PFactoryInfo;

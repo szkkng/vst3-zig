@@ -20,3 +20,25 @@ pub const IPluginBase = extern struct {
 
     pub const iid = inlineUid(0x22888DDB, 0x156E45AE, 0x8358B348, 0x08190625);
 };
+
+pub const PFactoryInfo = extern struct {
+    vendor: [name_size]u8,
+    url: [url_size]u8,
+    email: [email_size]u8,
+    flags: FactoryFlags,
+
+    pub const FactoryFlags = bitpack struct(i32) {
+        classes_discardable: bool = false,
+        license_check: bool = false,
+        _2: u1 = 0,
+        component_non_discardable: bool = false,
+        unicode: bool = false,
+        _: u27 = 0,
+
+        pub const no_flags: @This() = .{};
+    };
+
+    pub const url_size = 256;
+    pub const email_size = 128;
+    pub const name_size = 64;
+};
