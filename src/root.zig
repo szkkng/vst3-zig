@@ -1,1 +1,6 @@
-const std = @import("std");
+pub const plugin_api = @import("base/fplatform.zig").plugin_api;
+
+pub const TResult = @import("base/funknown.zig").TResult;
+pub const TUID = @import("base/funknown.zig").TUID;
+pub const inlineUid = @import("base/funknown.zig").inlineUid;
+pub const FUnknown = @import("base/funknown.zig").FUnknown;
