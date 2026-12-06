@@ -23,9 +23,9 @@ pub const PFactoryInfo = extern struct {
     vendor: [name_size]u8,
     url: [url_size]u8,
     email: [email_size]u8,
-    flags: FactoryFlags,
+    flags: Flags,
 
-    pub const FactoryFlags = bitpack struct(i32) {
+    pub const Flags = bitpack struct(i32) {
         classes_discardable: bool = false,
         license_check: bool = false,
         _2: u1 = 0,
@@ -43,11 +43,11 @@ pub const PFactoryInfo = extern struct {
 
 pub const PClassInfo = extern struct {
     cid: TUID,
-    cardinality: ClassCardinality,
+    cardinality: Cardinality,
     category: [category_size]u8,
     name: [name_size]u8,
 
-    pub const ClassCardinality = enum(i32) {
+    pub const Cardinality = enum(i32) {
         many_instances = 0x7FFFFFFF,
         _,
     };
@@ -75,7 +75,7 @@ pub const IPluginFactory = extern struct {
 
 pub const PClassInfo2 = extern struct {
     cid: TUID,
-    cardinality: PClassInfo.ClassCardinality,
+    cardinality: PClassInfo.Cardinality,
     category: [PClassInfo.category_size]u8,
     name: [PClassInfo.name_size]u8,
     class_flags: u32,
@@ -110,7 +110,7 @@ pub const IPluginFactory2 = extern struct {
 
 pub const PClassInfoW = extern struct {
     cid: TUID,
-    cardinality: PClassInfo.ClassCardinality,
+    cardinality: PClassInfo.Cardinality,
     category: [PClassInfo.category_size]u8,
     name: [PClassInfo.name_size]u16,
     class_flags: u32,

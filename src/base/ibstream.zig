@@ -6,10 +6,10 @@ const FUnknown = @import("funknown.zig").FUnknown;
 pub const IBStream = extern struct {
     vtable: *const VTable,
 
-    pub const IStreamSeekMode = enum(i32) {
-        ib_seek_set = 0,
-        ib_seek_cur,
-        ib_seek_end,
+    pub const SeekMode = enum(i32) {
+        set = 0,
+        cur,
+        end,
         _,
     };
 
@@ -20,7 +20,7 @@ pub const IBStream = extern struct {
 
         read: *const fn (this_interface: *anyopaque, buffer: *anyopaque, num_bytes: i32, num_bytes_read: ?*i32) callconv(plugin_api) TResult,
         write: *const fn (this_interface: *anyopaque, buffer: *anyopaque, num_bytes: i32, num_bytes_written: ?*i32) callconv(plugin_api) TResult,
-        seek: *const fn (this_interface: *anyopaque, pos: i64, mode: IStreamSeekMode, result: ?*i64) callconv(plugin_api) TResult,
+        seek: *const fn (this_interface: *anyopaque, pos: i64, mode: SeekMode, result: ?*i64) callconv(plugin_api) TResult,
         tell: *const fn (this_interface: *anyopaque, pos: *i64) callconv(plugin_api) TResult,
     };
 
