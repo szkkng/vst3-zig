@@ -8,12 +8,10 @@ pub const IPluginBase = extern struct {
     vtable: *const VTable,
 
     pub const VTable = extern struct {
-        // FUnknown
-        queryInterface: *const fn (this_interface: *anyopaque, iid: *const TUID, obj: *?*anyopaque) callconv(plugin_api) TResult,
-        addRef: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
-        release: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
 
-        // IPluginBase
         initialize: *const fn (this_interface: *anyopaque, context: *FUnknown) callconv(plugin_api) TResult,
         terminate: *const fn (this_interface: *anyopaque) callconv(plugin_api) TResult,
     };
@@ -62,12 +60,10 @@ pub const IPluginFactory = extern struct {
     vtable: *const VTable,
 
     pub const VTable = extern struct {
-        // FUnknown
-        queryInterface: *const fn (this_interface: *anyopaque, iid: *const TUID, obj: *?*anyopaque) callconv(plugin_api) TResult,
-        addRef: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
-        release: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
 
-        // IPluginFactory
         getFactoryInfo: *const fn (this_interface: *anyopaque, info: *PFactoryInfo) callconv(plugin_api) TResult,
         countClasses: *const fn (this_interface: *anyopaque) callconv(plugin_api) i32,
         getClassInfo: *const fn (this_interface: *anyopaque, index: i32, info: *PClassInfo) callconv(plugin_api) TResult,
@@ -97,18 +93,15 @@ pub const IPluginFactory2 = extern struct {
     vtable: *const VTable,
 
     pub const VTable = extern struct {
-        // FUnknown
-        queryInterface: *const fn (this_interface: *anyopaque, iid: *const TUID, obj: *?*anyopaque) callconv(plugin_api) TResult,
-        addRef: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
-        release: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
 
-        // IPluginFactory
-        getFactoryInfo: *const fn (this_interface: *anyopaque, info: *PFactoryInfo) callconv(plugin_api) TResult,
-        countClasses: *const fn (this_interface: *anyopaque) callconv(plugin_api) i32,
-        getClassInfo: *const fn (this_interface: *anyopaque, index: i32, info: *PClassInfo) callconv(plugin_api) TResult,
-        createInstance: *const fn (this_interface: *anyopaque, cid: *const TUID, iid: *const TUID, obj: *?*anyopaque) callconv(plugin_api) TResult,
+        getFactoryInfo: @FieldType(IPluginFactory.VTable, "getFactoryInfo"),
+        countClasses: @FieldType(IPluginFactory.VTable, "countClasses"),
+        getClassInfo: @FieldType(IPluginFactory.VTable, "getClassInfo"),
+        createInstance: @FieldType(IPluginFactory.VTable, "createInstance"),
 
-        // IPluginFactory2
         getClassInfo2: *const fn (this_interface: *anyopaque, index: i32, info: *PClassInfo2) callconv(plugin_api) TResult,
     };
 
