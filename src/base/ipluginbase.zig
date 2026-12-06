@@ -76,3 +76,19 @@ pub const IPluginFactory = extern struct {
 
     pub const iid = inlineUid(0x7A4D811C, 0x52114A1F, 0xAED9D2EE, 0x0B43BF9F);
 };
+
+pub const PClassInfo2 = extern struct {
+    cid: TUID,
+    cardinality: PClassInfo.ClassCardinality,
+    category: [PClassInfo.category_size]u8,
+    name: [PClassInfo.name_size]u8,
+    class_flags: u32,
+    sub_categories: [sub_categories_size]u8,
+    vendor: [vendor_size]u8,
+    version: [version_size]u8,
+    sdk_version: [version_size]u8,
+
+    pub const vendor_size = 64;
+    pub const version_size = 64;
+    pub const sub_categories_size = 128;
+};
