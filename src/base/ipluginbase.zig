@@ -42,3 +42,18 @@ pub const PFactoryInfo = extern struct {
     pub const email_size = 128;
     pub const name_size = 64;
 };
+
+pub const PClassInfo = extern struct {
+    cid: TUID,
+    cardinality: ClassCardinality,
+    category: [category_size]u8,
+    name: [name_size]u8,
+
+    pub const ClassCardinality = enum(i32) {
+        many_instances = 0x7FFFFFFF,
+        _,
+    };
+
+    pub const category_size = 32;
+    pub const name_size = 64;
+};

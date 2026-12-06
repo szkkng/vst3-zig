@@ -7,3 +7,4 @@ pub const FUnknown = @import("base/funknown.zig").FUnknown;
 
 pub const IPluginBase = @import("base/ipluginbase.zig").IPluginBase;
 pub const PFactoryInfo = @import("base/ipluginbase.zig").PFactoryInfo;
+pub const PClassInfo = @import("base/ipluginbase.zig").PClassInfo;

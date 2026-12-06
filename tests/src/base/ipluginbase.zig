@@ -12,4 +12,9 @@ comptime {
     abi.assertEqual(c.Steinberg_PFactoryInfo_FactoryFlags_kLicenseCheck, @backingInt(FactoryFlags{ .license_check = true }));
     abi.assertEqual(c.Steinberg_PFactoryInfo_FactoryFlags_kComponentNonDiscardable, @backingInt(FactoryFlags{ .component_non_discardable = true }));
     abi.assertEqual(c.Steinberg_PFactoryInfo_FactoryFlags_kUnicode, @backingInt(FactoryFlags{ .unicode = true }));
+
+    abi.assertCompatible(c.Steinberg_PClassInfo, vst3.PClassInfo);
+    abi.assertEnum(c.Steinberg_int32, vst3.PClassInfo.ClassCardinality, .{
+        .many_instances = c.Steinberg_PClassInfo_ClassCardinality_kManyInstances,
+    });
 }
