@@ -123,3 +123,25 @@ pub const PClassInfoW = extern struct {
     pub const version_size = 64;
     pub const sub_categories_size = 128;
 };
+
+pub const IPluginFactory3 = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        getFactoryInfo: @FieldType(IPluginFactory.VTable, "getFactoryInfo"),
+        countClasses: @FieldType(IPluginFactory.VTable, "countClasses"),
+        getClassInfo: @FieldType(IPluginFactory.VTable, "getClassInfo"),
+        createInstance: @FieldType(IPluginFactory.VTable, "createInstance"),
+
+        getClassInfo2: @FieldType(IPluginFactory2.VTable, "getClassInfo2"),
+
+        getClassInfoUnicode: *const fn (this_interface: *anyopaque, index: i32, info: *PClassInfoW) callconv(plugin_api) TResult,
+        setHostContext: *const fn (this_interface: *anyopaque, context: ?*FUnknown) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0x4555A2AB, 0xC1234E57, 0x9B122910, 0x36878931);
+};

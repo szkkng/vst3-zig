@@ -12,3 +12,4 @@ pub const IPluginFactory = @import("base/ipluginbase.zig").IPluginFactory;
 pub const PClassInfo2 = @import("base/ipluginbase.zig").PClassInfo2;
 pub const IPluginFactory2 = @import("base/ipluginbase.zig").IPluginFactory2;
 pub const PClassInfoW = @import("base/ipluginbase.zig").PClassInfoW;
+pub const IPluginFactory3 = @import("base/ipluginbase.zig").IPluginFactory3;
