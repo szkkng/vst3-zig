@@ -9,4 +9,6 @@ comptime {
         .cur = c.Steinberg_IBStream_IStreamSeekMode_kIBSeekCur,
         .end = c.Steinberg_IBStream_IStreamSeekMode_kIBSeekEnd,
     });
+
+    abi.assertInterface(c.Steinberg_ISizeableStream, c.Steinberg_ISizeableStream_iid, vst3.ISizeableStream);
 }

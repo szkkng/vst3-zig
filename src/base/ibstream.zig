@@ -26,3 +26,18 @@ pub const IBStream = extern struct {
 
     pub const iid = inlineUid(0xC3BF6EA2, 0x30994752, 0x9B6BF990, 0x1EE33E9B);
 };
+
+pub const ISizeableStream = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        getStreamSize: *const fn (this_interface: *anyopaque, size: *i64) callconv(plugin_api) TResult,
+        setStreamSize: *const fn (this_interface: *anyopaque, size: i64) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0x04F9549E, 0xE02F4E6E, 0x87E86A87, 0x47F4E17F);
+};
