@@ -17,4 +17,6 @@ comptime {
     abi.assertEnum(c.Steinberg_int32, vst3.PClassInfo.ClassCardinality, .{
         .many_instances = c.Steinberg_PClassInfo_ClassCardinality_kManyInstances,
     });
+
+    abi.assertInterface(c.Steinberg_IPluginFactory, c.Steinberg_IPluginFactory_iid, vst3.IPluginFactory);
 }
