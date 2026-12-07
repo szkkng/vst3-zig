@@ -52,4 +52,15 @@ comptime {
     abi.assertEqual(c.Steinberg_Vst_NoteExpressionTypeInfo_NoteExpressionTypeFlags_kAssociatedParameterIDValid, @backingInt(Flags{ .associated_parameter_id_valid = true }));
 
     abi.assertInterface(c.Steinberg_Vst_INoteExpressionController, c.Steinberg_Vst_INoteExpressionController_iid, vst3.INoteExpressionController);
+
+    abi.assertEnum(c.Steinberg_Vst_KeyswitchTypeID, vst3.KeyswitchTypeID, .{
+        .note_on_keyswitch = c.Steinberg_Vst_KeyswitchTypeIDs_kNoteOnKeyswitchTypeID,
+        .on_the_fly_keyswitch = c.Steinberg_Vst_KeyswitchTypeIDs_kOnTheFlyKeyswitchTypeID,
+        .on_release_keyswitch = c.Steinberg_Vst_KeyswitchTypeIDs_kOnReleaseKeyswitchTypeID,
+        .key_range = c.Steinberg_Vst_KeyswitchTypeIDs_kKeyRangeTypeID,
+    });
+
+    abi.assertCompatible(c.Steinberg_Vst_KeyswitchInfo, vst3.KeyswitchInfo);
+
+    abi.assertInterface(c.Steinberg_Vst_IKeyswitchController, c.Steinberg_Vst_IKeyswitchController_iid, vst3.IKeyswitchController);
 }

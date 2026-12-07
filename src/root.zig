@@ -38,6 +38,9 @@ pub const NoteExpressionIntValueEvent = @import("vst/ivstnoteexpression.zig").No
 pub const NoteExpressionTextEvent = @import("vst/ivstnoteexpression.zig").NoteExpressionTextEvent;
 pub const NoteExpressionTypeInfo = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeInfo;
 pub const INoteExpressionController = @import("vst/ivstnoteexpression.zig").INoteExpressionController;
+pub const KeyswitchTypeID = @import("vst/ivstnoteexpression.zig").KeyswitchTypeID;
+pub const KeyswitchInfo = @import("vst/ivstnoteexpression.zig").KeyswitchInfo;
+pub const IKeyswitchController = @import("vst/ivstnoteexpression.zig").IKeyswitchController;
 
 pub const IParamValueQueue = @import("vst/ivstparameterchanges.zig").IParamValueQueue;
 pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameterChanges;

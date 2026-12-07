@@ -102,3 +102,37 @@ pub const INoteExpressionController = extern struct {
 
     pub const iid = inlineUid(0xB7F8F859, 0x41234872, 0x91169581, 0x4F3721A3);
 };
+
+pub const KeyswitchTypeID = enum(u32) {
+    note_on_keyswitch = 0,
+    on_the_fly_keyswitch,
+    on_release_keyswitch,
+    key_range,
+    _,
+};
+
+pub const KeyswitchInfo = extern struct {
+    type_id: KeyswitchTypeID,
+    title: String128,
+    short_title: String128,
+    keyswitch_min: i32,
+    keyswitch_max: i32,
+    key_remapped: i32,
+    unit_id: i32,
+    flags: i32,
+};
+
+pub const IKeyswitchController = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        getKeyswitchCount: *const fn (this_interface: *anyopaque, bus_index: i32, channel: i16) callconv(plugin_api) i32,
+        getKeyswitchInfo: *const fn (this_interface: *anyopaque, bus_index: i32, channel: i16, key_switch_index: i32, info: *KeyswitchInfo) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0x1F2F76D3, 0xBFFB4B96, 0xB99527A5, 0x5EBCCEF4);
+};
