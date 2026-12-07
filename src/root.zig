@@ -30,6 +30,15 @@ pub const IoMode = @import("vst/ivstcomponent.zig").IoMode;
 pub const RoutingInfo = @import("vst/ivstcomponent.zig").RoutingInfo;
 pub const IComponent = @import("vst/ivstcomponent.zig").IComponent;
 
+pub const NoteExpressionTypeID = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeID;
+pub const NoteExpressionValue = @import("vst/ivstnoteexpression.zig").NoteExpressionValue;
+pub const NoteExpressionValueDescription = @import("vst/ivstnoteexpression.zig").NoteExpressionValueDescription;
+pub const NoteExpressionValueEvent = @import("vst/ivstnoteexpression.zig").NoteExpressionValueEvent;
+pub const NoteExpressionIntValueEvent = @import("vst/ivstnoteexpression.zig").NoteExpressionIntValueEvent;
+pub const NoteExpressionTextEvent = @import("vst/ivstnoteexpression.zig").NoteExpressionTextEvent;
+pub const NoteExpressionTypeInfo = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeInfo;
+pub const INoteExpressionController = @import("vst/ivstnoteexpression.zig").INoteExpressionController;
+
 pub const IParamValueQueue = @import("vst/ivstparameterchanges.zig").IParamValueQueue;
 pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameterChanges;
 
