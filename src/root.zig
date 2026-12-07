@@ -30,6 +30,9 @@ pub const IoMode = @import("vst/ivstcomponent.zig").IoMode;
 pub const RoutingInfo = @import("vst/ivstcomponent.zig").RoutingInfo;
 pub const IComponent = @import("vst/ivstcomponent.zig").IComponent;
 
+pub const IParamValueQueue = @import("vst/ivstparameterchanges.zig").IParamValueQueue;
+pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameterChanges;
+
 pub const TChar = @import("vst/vsttypes.zig").TChar;
 pub const String128 = @import("vst/vsttypes.zig").String128;
 pub const CString = @import("vst/vsttypes.zig").CString;
