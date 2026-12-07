@@ -1,5 +1,9 @@
 pub const plugin_api = @import("base/fplatform.zig").plugin_api;
 
+pub const TBool = @import("base/ftypes.zig").TBool;
+pub const FIDString = @import("base/ftypes.zig").FIDString;
+pub const UCoord = @import("base/ftypes.zig").UCoord;
+
 pub const TResult = @import("base/funknown.zig").TResult;
 pub const TUID = @import("base/funknown.zig").TUID;
 pub const inlineUid = @import("base/funknown.zig").inlineUid;
