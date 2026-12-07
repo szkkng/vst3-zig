@@ -21,13 +21,18 @@ pub const IPluginFactory2 = @import("base/ipluginbase.zig").IPluginFactory2;
 pub const PClassInfoW = @import("base/ipluginbase.zig").PClassInfoW;
 pub const IPluginFactory3 = @import("base/ipluginbase.zig").IPluginFactory3;
 
+pub const default_factory_flags = @import("vst/ivstcomponent.zig").default_factory_flags;
+pub const MediaType = @import("vst/ivstcomponent.zig").MediaType;
+pub const BusDirection = @import("vst/ivstcomponent.zig").BusDirection;
+pub const BusType = @import("vst/ivstcomponent.zig").BusType;
+pub const BusInfo = @import("vst/ivstcomponent.zig").BusInfo;
+pub const IoMode = @import("vst/ivstcomponent.zig").IoMode;
+pub const RoutingInfo = @import("vst/ivstcomponent.zig").RoutingInfo;
+pub const IComponent = @import("vst/ivstcomponent.zig").IComponent;
+
 pub const TChar = @import("vst/vsttypes.zig").TChar;
 pub const String128 = @import("vst/vsttypes.zig").String128;
 pub const CString = @import("vst/vsttypes.zig").CString;
-pub const MediaType = @import("vst/vsttypes.zig").MediaType;
-pub const BusDirection = @import("vst/vsttypes.zig").BusDirection;
-pub const BusType = @import("vst/vsttypes.zig").BusType;
-pub const IoMode = @import("vst/vsttypes.zig").IoMode;
 pub const UnitID = @import("vst/vsttypes.zig").UnitID;
 pub const ParamValue = @import("vst/vsttypes.zig").ParamValue;
 pub const ParamID = @import("vst/vsttypes.zig").ParamID;

@@ -2,10 +2,6 @@ pub const TChar = u16;
 pub const String128 = [128]TChar;
 pub const CString = [*:0]const u8;
 
-pub const MediaType = i32;
-pub const BusDirection = i32;
-pub const BusType = i32;
-pub const IoMode = i32;
 pub const UnitID = i32;
 
 pub const ParamValue = f64;

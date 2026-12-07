@@ -7,10 +7,6 @@ comptime {
     abi.assertCompatible(c.Steinberg_Vst_String128, vst3.String128);
     abi.assertCompatible(c.Steinberg_Vst_CString, vst3.CString);
 
-    abi.assertCompatible(c.Steinberg_Vst_MediaType, vst3.MediaType);
-    abi.assertCompatible(c.Steinberg_Vst_BusDirection, vst3.BusDirection);
-    abi.assertCompatible(c.Steinberg_Vst_BusType, vst3.BusType);
-    abi.assertCompatible(c.Steinberg_Vst_IoMode, vst3.IoMode);
     abi.assertCompatible(c.Steinberg_Vst_UnitID, vst3.UnitID);
 
     abi.assertCompatible(c.Steinberg_Vst_ParamValue, vst3.ParamValue);
