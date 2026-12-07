@@ -33,6 +33,10 @@ pub const IComponent = @import("vst/ivstcomponent.zig").IComponent;
 pub const IParamValueQueue = @import("vst/ivstparameterchanges.zig").IParamValueQueue;
 pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameterChanges;
 
+pub const FrameRate = @import("vst/ivstprocesscontext.zig").FrameRate;
+pub const Chord = @import("vst/ivstprocesscontext.zig").Chord;
+pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
+
 pub const TChar = @import("vst/vsttypes.zig").TChar;
 pub const String128 = @import("vst/vsttypes.zig").String128;
 pub const CString = @import("vst/vsttypes.zig").CString;

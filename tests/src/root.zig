@@ -5,5 +5,6 @@ comptime {
     _ = @import("base/ipluginbase.zig");
     _ = @import("vst/ivstcomponent.zig");
     _ = @import("vst/ivstparameterchanges.zig");
+    _ = @import("vst/ivstprocesscontext.zig");
     _ = @import("vst/vsttypes.zig");
 }
