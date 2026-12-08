@@ -22,6 +22,14 @@ pub const PClassInfoW = @import("base/ipluginbase.zig").PClassInfoW;
 pub const IPluginFactory3 = @import("base/ipluginbase.zig").IPluginFactory3;
 
 pub const plug_type = @import("vst/ivstaudioprocessor.zig").plug_type;
+pub const ComponentFlags = @import("vst/ivstaudioprocessor.zig").ComponentFlags;
+pub const SymbolicSampleSizes = @import("vst/ivstaudioprocessor.zig").SymbolicSampleSizes;
+pub const ProcessModes = @import("vst/ivstaudioprocessor.zig").ProcessModes;
+pub const no_tail = @import("vst/ivstaudioprocessor.zig").no_tail;
+pub const infinite_tail = @import("vst/ivstaudioprocessor.zig").infinite_tail;
+pub const ProcessSetup = @import("vst/ivstaudioprocessor.zig").ProcessSetup;
+pub const AudioBusBuffers = @import("vst/ivstaudioprocessor.zig").AudioBusBuffers;
+pub const ProcessData = @import("vst/ivstaudioprocessor.zig").ProcessData;
 
 pub const default_factory_flags = @import("vst/ivstcomponent.zig").default_factory_flags;
 pub const MediaType = @import("vst/ivstcomponent.zig").MediaType;

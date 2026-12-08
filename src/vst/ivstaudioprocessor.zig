@@ -1,3 +1,11 @@
+const std = @import("std");
+const IEventList = @import("ivstevents.zig").IEventList;
+const IParameterChanges = @import("ivstparameterchanges.zig").IParameterChanges;
+const ProcessContext = @import("ivstprocesscontext.zig").ProcessContext;
+const Sample32 = @import("vsttypes.zig").Sample32;
+const Sample64 = @import("vsttypes.zig").Sample64;
+const SampleRate = @import("vsttypes.zig").SampleRate;
+
 pub const plug_type = struct {
     pub const fx = "Fx";
     pub const fx_analyzer = "Fx|Analyzer";
@@ -46,4 +54,58 @@ pub const plug_type = struct {
     pub const mono = "Mono";
     pub const stereo = "Stereo";
     pub const surround = "Surround";
+};
+
+pub const ComponentFlags = bitpack struct(u32) {
+    distributable: bool = false,
+    simple_mode_supported: bool = false,
+    _: u30 = 0,
+};
+
+pub const SymbolicSampleSizes = enum(i32) {
+    sample32,
+    sample64,
+    _,
+};
+
+pub const ProcessModes = enum(i32) {
+    realtime,
+    prefetch,
+    offline,
+    _,
+};
+
+pub const no_tail: u32 = 0;
+pub const infinite_tail: u32 = std.math.maxInt(u32);
+
+pub const ProcessSetup = extern struct {
+    process_mode: ProcessModes,
+    symbolic_sample_size: SymbolicSampleSizes,
+    max_samples_per_block: i32,
+    sample_rate: SampleRate,
+};
+
+pub const AudioBusBuffers = extern struct {
+    num_channels: i32,
+    silence_flags: u64,
+    channel_buffers: extern union {
+        @"32": ?[*]?[*]Sample32,
+        @"64": ?[*]?[*]Sample64,
+    },
+};
+
+pub const ProcessData = extern struct {
+    process_mode: ProcessModes,
+    symbolic_sample_size: SymbolicSampleSizes,
+    num_samples: i32,
+    num_inputs: i32,
+    num_outputs: i32,
+    inputs: ?[*]AudioBusBuffers,
+    outputs: ?[*]AudioBusBuffers,
+
+    input_parameter_changes: ?*IParameterChanges,
+    output_parameter_changes: ?*IParameterChanges,
+    input_events: ?*IEventList,
+    output_events: ?*IEventList,
+    process_context: ?*ProcessContext,
 };

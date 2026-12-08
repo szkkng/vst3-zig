@@ -47,4 +47,20 @@ comptime {
     abi.assertEqualStrings(c.Steinberg_Vst_PlugType_kMono, vst3.plug_type.mono);
     abi.assertEqualStrings(c.Steinberg_Vst_PlugType_kStereo, vst3.plug_type.stereo);
     abi.assertEqualStrings(c.Steinberg_Vst_PlugType_kSurround, vst3.plug_type.surround);
+    abi.assertEqual(c.Steinberg_Vst_ComponentFlags_kDistributable, @backingInt(vst3.ComponentFlags{ .distributable = true }));
+    abi.assertEqual(c.Steinberg_Vst_ComponentFlags_kSimpleModeSupported, @backingInt(vst3.ComponentFlags{ .simple_mode_supported = true }));
+    abi.assertEnum(c.Steinberg_int32, vst3.SymbolicSampleSizes, .{
+        .sample32 = c.Steinberg_Vst_SymbolicSampleSizes_kSample32,
+        .sample64 = c.Steinberg_Vst_SymbolicSampleSizes_kSample64,
+    });
+    abi.assertEnum(c.Steinberg_int32, vst3.ProcessModes, .{
+        .realtime = c.Steinberg_Vst_ProcessModes_kRealtime,
+        .prefetch = c.Steinberg_Vst_ProcessModes_kPrefetch,
+        .offline = c.Steinberg_Vst_ProcessModes_kOffline,
+    });
+    abi.assertEqual(c.Steinberg_Vst_kNoTail, vst3.no_tail);
+    abi.assertEqual(c.Steinberg_Vst_kInfiniteTail, vst3.infinite_tail);
+    abi.assertCompatible(c.Steinberg_Vst_ProcessSetup, vst3.ProcessSetup);
+    abi.assertCompatible(c.Steinberg_Vst_AudioBusBuffers, vst3.AudioBusBuffers);
+    abi.assertCompatible(c.Steinberg_Vst_ProcessData, vst3.ProcessData);
 }
