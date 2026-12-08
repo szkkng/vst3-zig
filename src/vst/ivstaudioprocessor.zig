@@ -1,0 +1,49 @@
+pub const plug_type = struct {
+    pub const fx = "Fx";
+    pub const fx_analyzer = "Fx|Analyzer";
+    pub const fx_bass = "Fx|Bass";
+    pub const fx_channel_strip = "Fx|Channel Strip";
+    pub const fx_delay = "Fx|Delay";
+    pub const fx_distortion = "Fx|Distortion";
+    pub const fx_drums = "Fx|Drums";
+    pub const fx_dynamics = "Fx|Dynamics";
+    pub const fx_eq = "Fx|EQ";
+    pub const fx_filter = "Fx|Filter";
+    pub const fx_generator = "Fx|Generator";
+    pub const fx_guitar = "Fx|Guitar";
+    pub const fx_instrument = "Fx|Instrument";
+    pub const fx_instrument_external = "Fx|Instrument|External";
+    pub const fx_mastering = "Fx|Mastering";
+    pub const fx_microphone = "Fx|Microphone";
+    pub const fx_modulation = "Fx|Modulation";
+    pub const fx_network = "Fx|Network";
+    pub const fx_pitch_shift = "Fx|Pitch Shift";
+    pub const fx_restoration = "Fx|Restoration";
+    pub const fx_reverb = "Fx|Reverb";
+    pub const fx_spatial = "Fx|Spatial";
+    pub const fx_surround = "Fx|Surround";
+    pub const fx_tools = "Fx|Tools";
+    pub const fx_vocals = "Fx|Vocals";
+
+    pub const instrument = "Instrument";
+    pub const instrument_drum = "Instrument|Drum";
+    pub const instrument_external = "Instrument|External";
+    pub const instrument_piano = "Instrument|Piano";
+    pub const instrument_sampler = "Instrument|Sampler";
+    pub const instrument_synth = "Instrument|Synth";
+    pub const instrument_synth_sampler = "Instrument|Synth|Sampler";
+
+    pub const ambisonics = "Ambisonics";
+    pub const analyzer = "Analyzer";
+    pub const no_offline_process = "NoOfflineProcess";
+    pub const only_ara = "OnlyARA";
+    pub const only_offline_process = "OnlyOfflineProcess";
+    pub const only_real_time = "OnlyRT";
+    pub const spatial = "Spatial";
+    pub const spatial_fx = "Spatial|Fx";
+    pub const up_down_mix = "Up-Downmix";
+
+    pub const mono = "Mono";
+    pub const stereo = "Stereo";
+    pub const surround = "Surround";
+};

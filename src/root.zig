@@ -21,6 +21,8 @@ pub const IPluginFactory2 = @import("base/ipluginbase.zig").IPluginFactory2;
 pub const PClassInfoW = @import("base/ipluginbase.zig").PClassInfoW;
 pub const IPluginFactory3 = @import("base/ipluginbase.zig").IPluginFactory3;
 
+pub const plug_type = @import("vst/ivstaudioprocessor.zig").plug_type;
+
 pub const default_factory_flags = @import("vst/ivstcomponent.zig").default_factory_flags;
 pub const MediaType = @import("vst/ivstcomponent.zig").MediaType;
 pub const BusDirection = @import("vst/ivstcomponent.zig").BusDirection;
