@@ -6,41 +6,29 @@ comptime {
     abi.assertCompatible(c.Steinberg_Vst_TChar, vst3.TChar);
     abi.assertCompatible(c.Steinberg_Vst_String128, vst3.String128);
     abi.assertCompatible(c.Steinberg_Vst_CString, vst3.CString);
-
     abi.assertCompatible(c.Steinberg_Vst_UnitID, vst3.UnitID);
-
     abi.assertCompatible(c.Steinberg_Vst_ParamValue, vst3.ParamValue);
     abi.assertCompatible(c.Steinberg_Vst_ParamID, vst3.ParamID);
-
     abi.assertCompatible(c.Steinberg_Vst_ProgramListID, vst3.ProgramListID);
     abi.assertCompatible(c.Steinberg_Vst_CtrlNumber, vst3.CtrlNumber);
-
     abi.assertCompatible(c.Steinberg_Vst_TQuarterNotes, vst3.TQuarterNotes);
     abi.assertCompatible(c.Steinberg_Vst_TSamples, vst3.TSamples);
-
     abi.assertCompatible(c.Steinberg_Vst_ColorSpec, vst3.ColorSpec);
-
     abi.assertEqual(c.Steinberg_Vst_kNoParamId, vst3.no_param_id);
     abi.assertEqual(c.Steinberg_Vst_kMinParamId, vst3.min_param_id);
     abi.assertEqual(c.Steinberg_Vst_kMaxParamId, vst3.max_param_id);
     abi.assertEqual(c.Steinberg_Vst_kStepCountContinuous, vst3.step_count.continuous);
     abi.assertEqual(c.Steinberg_Vst_kStepCountToggle, vst3.step_count.toggle);
-
     abi.assertCompatible(c.Steinberg_Vst_Sample32, vst3.Sample32);
     abi.assertCompatible(c.Steinberg_Vst_Sample64, vst3.Sample64);
     abi.assertCompatible(c.Steinberg_Vst_SampleRate, vst3.SampleRate);
-
     abi.assertCompatible(c.Steinberg_Vst_SpeakerArrangement, vst3.SpeakerArrangement);
     abi.assertCompatible(c.Steinberg_Vst_Speaker, vst3.Speaker);
-
     abi.assertEqualStrings(c.Steinberg_Vst_SDKVersionString, vst3.sdk_version.string);
-
     abi.assertEqual(c.Steinberg_Vst_SDKVersionMajor, vst3.sdk_version.major);
     abi.assertEqual(c.Steinberg_Vst_SDKVersionMinor, vst3.sdk_version.minor);
     abi.assertEqual(c.Steinberg_Vst_SDKVersionSub, vst3.sdk_version.sub);
-
     abi.assertEqual(c.Steinberg_Vst_SDKVersion, vst3.sdk_version.current);
-
     abi.assertEqual(c.Steinberg_Vst_SDKVersion_3_8_0, vst3.sdk_version.@"3_8_0");
     abi.assertEqual(c.Steinberg_Vst_SDKVersion_3_7_14, vst3.sdk_version.@"3_7_14");
     abi.assertEqual(c.Steinberg_Vst_SDKVersion_3_7_13, vst3.sdk_version.@"3_7_13");

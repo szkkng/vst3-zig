@@ -29,11 +29,8 @@ comptime {
         .midi2_note_off_attribute_end = c.Steinberg_Vst_NoteExpressionTypeIDs_kMidi2NoteOffAttributeEnd,
         .invalid_type_id = c.Steinberg_Vst_NoteExpressionTypeIDs_kInvalidTypeID,
     });
-
     abi.assertCompatible(c.Steinberg_Vst_NoteExpressionValue, vst3.NoteExpressionValue);
-
     abi.assertCompatible(c.Steinberg_Vst_NoteExpressionValueDescription, vst3.NoteExpressionValueDescription);
-
     if (builtin.os.tag == .windows and @bitSizeOf(usize) != 64) {
         abi.assertEqual(4, @alignOf(vst3.NoteExpressionValueEvent));
         abi.assertEqual(4, @alignOf(vst3.NoteExpressionIntValueEvent));
@@ -41,7 +38,6 @@ comptime {
         abi.assertCompatible(c.Steinberg_Vst_NoteExpressionValueEvent, vst3.NoteExpressionValueEvent);
         abi.assertCompatible(c.Steinberg_Vst_NoteExpressionIntValueEvent, vst3.NoteExpressionIntValueEvent);
     }
-
     abi.assertCompatible(c.Steinberg_Vst_NoteExpressionTextEvent, vst3.NoteExpressionTextEvent);
 
     abi.assertCompatible(c.Steinberg_Vst_NoteExpressionTypeInfo, vst3.NoteExpressionTypeInfo);
@@ -52,15 +48,12 @@ comptime {
     abi.assertEqual(c.Steinberg_Vst_NoteExpressionTypeInfo_NoteExpressionTypeFlags_kAssociatedParameterIDValid, @backingInt(Flags{ .associated_parameter_id_valid = true }));
 
     abi.assertInterface(c.Steinberg_Vst_INoteExpressionController, c.Steinberg_Vst_INoteExpressionController_iid, vst3.INoteExpressionController);
-
     abi.assertEnum(c.Steinberg_Vst_KeyswitchTypeID, vst3.KeyswitchTypeID, .{
         .note_on_keyswitch = c.Steinberg_Vst_KeyswitchTypeIDs_kNoteOnKeyswitchTypeID,
         .on_the_fly_keyswitch = c.Steinberg_Vst_KeyswitchTypeIDs_kOnTheFlyKeyswitchTypeID,
         .on_release_keyswitch = c.Steinberg_Vst_KeyswitchTypeIDs_kOnReleaseKeyswitchTypeID,
         .key_range = c.Steinberg_Vst_KeyswitchTypeIDs_kKeyRangeTypeID,
     });
-
     abi.assertCompatible(c.Steinberg_Vst_KeyswitchInfo, vst3.KeyswitchInfo);
-
     abi.assertInterface(c.Steinberg_Vst_IKeyswitchController, c.Steinberg_Vst_IKeyswitchController_iid, vst3.IKeyswitchController);
 }

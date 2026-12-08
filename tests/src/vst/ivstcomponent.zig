@@ -15,7 +15,6 @@ comptime {
         .input = c.Steinberg_Vst_BusDirections_kInput,
         .output = c.Steinberg_Vst_BusDirections_kOutput,
     });
-
     abi.assertEnum(c.Steinberg_Vst_BusType, vst3.BusType, .{
         .main = c.Steinberg_Vst_BusTypes_kMain,
         .aux = c.Steinberg_Vst_BusTypes_kAux,
@@ -31,8 +30,6 @@ comptime {
         .advanced = c.Steinberg_Vst_IoModes_kAdvanced,
         .offline_processing = c.Steinberg_Vst_IoModes_kOfflineProcessing,
     });
-
     abi.assertCompatible(c.Steinberg_Vst_RoutingInfo, vst3.RoutingInfo);
-
     abi.assertInterface(c.Steinberg_Vst_IComponent, c.Steinberg_Vst_IComponent_iid, vst3.IComponent);
 }

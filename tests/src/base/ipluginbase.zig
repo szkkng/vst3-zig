@@ -19,12 +19,8 @@ comptime {
     });
 
     abi.assertInterface(c.Steinberg_IPluginFactory, c.Steinberg_IPluginFactory_iid, vst3.IPluginFactory);
-
     abi.assertCompatible(c.Steinberg_PClassInfo2, vst3.PClassInfo2);
-
     abi.assertInterface(c.Steinberg_IPluginFactory2, c.Steinberg_IPluginFactory2_iid, vst3.IPluginFactory2);
-
     abi.assertCompatible(c.Steinberg_PClassInfoW, vst3.PClassInfoW);
-
     abi.assertInterface(c.Steinberg_IPluginFactory3, c.Steinberg_IPluginFactory3_iid, vst3.IPluginFactory3);
 }
