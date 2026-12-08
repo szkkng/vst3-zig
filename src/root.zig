@@ -38,6 +38,8 @@ pub const PolyPressureEvent = @import("vst/ivstevents.zig").PolyPressureEvent;
 pub const ChordEvent = @import("vst/ivstevents.zig").ChordEvent;
 pub const ScaleEvent = @import("vst/ivstevents.zig").ScaleEvent;
 pub const LegacyMIDICCOutEvent = @import("vst/ivstevents.zig").LegacyMIDICCOutEvent;
+pub const Event = @import("vst/ivstevents.zig").Event;
+pub const IEventList = @import("vst/ivstevents.zig").IEventList;
 
 pub const NoteExpressionTypeID = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeID;
 pub const NoteExpressionValue = @import("vst/ivstnoteexpression.zig").NoteExpressionValue;
