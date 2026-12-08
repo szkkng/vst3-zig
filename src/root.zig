@@ -25,6 +25,7 @@ pub const ViewRect = @import("gui/iplugview.zig").ViewRect;
 pub const platform_type = @import("gui/iplugview.zig").platform_type;
 pub const IPlugView = @import("gui/iplugview.zig").IPlugView;
 pub const IPlugFrame = @import("gui/iplugview.zig").IPlugFrame;
+pub const linux = @import("gui/iplugview.zig").linux;
 
 pub const audio_effect_class = @import("vst/ivstaudioprocessor.zig").audio_effect_class;
 pub const plug_type = @import("vst/ivstaudioprocessor.zig").plug_type;

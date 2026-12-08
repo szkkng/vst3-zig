@@ -59,3 +59,53 @@ pub const IPlugFrame = extern struct {
 
     pub const iid = inlineUid(0x367FAF01, 0xAFA94693, 0x8D4DA2A0, 0xED0882A3);
 };
+
+pub const linux = struct {
+    pub const TimerInterval = u64;
+    pub const FileDescriptor = c_int;
+
+    pub const IEventHandler = extern struct {
+        vtable: *const VTable,
+
+        pub const VTable = extern struct {
+            queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+            addRef: @FieldType(FUnknown.VTable, "addRef"),
+            release: @FieldType(FUnknown.VTable, "release"),
+
+            onFDIsSet: *const fn (this_interface: *anyopaque, fd: FileDescriptor) callconv(plugin_api) void,
+        };
+
+        pub const iid = inlineUid(0x561E65C9, 0x13A0496F, 0x813A2C35, 0x654D7983);
+    };
+
+    pub const ITimerHandler = extern struct {
+        vtable: *const VTable,
+
+        pub const VTable = extern struct {
+            queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+            addRef: @FieldType(FUnknown.VTable, "addRef"),
+            release: @FieldType(FUnknown.VTable, "release"),
+
+            onTimer: *const fn (this_interface: *anyopaque) callconv(plugin_api) void,
+        };
+
+        pub const iid = inlineUid(0x10BDD94F, 0x41424774, 0x821FAD8F, 0xECA72CA9);
+    };
+
+    pub const IRunLoop = extern struct {
+        vtable: *const VTable,
+
+        pub const VTable = extern struct {
+            queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+            addRef: @FieldType(FUnknown.VTable, "addRef"),
+            release: @FieldType(FUnknown.VTable, "release"),
+
+            registerEventHandler: *const fn (this_interface: *anyopaque, handler: ?*IEventHandler, fd: FileDescriptor) callconv(plugin_api) TResult,
+            unregisterEventHandler: *const fn (this_interface: *anyopaque, handler: ?*IEventHandler) callconv(plugin_api) TResult,
+            registerTimer: *const fn (this_interface: *anyopaque, handler: ?*ITimerHandler, milliseconds: TimerInterval) callconv(plugin_api) TResult,
+            unregisterTimer: *const fn (this_interface: *anyopaque, handler: ?*ITimerHandler) callconv(plugin_api) TResult,
+        };
+
+        pub const iid = inlineUid(0x18C35366, 0x97764F1A, 0x9C5B8385, 0x7A871389);
+    };
+};

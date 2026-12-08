@@ -12,4 +12,9 @@ comptime {
     abi.assertEqualStrings(c.Steinberg_kPlatformTypeWaylandSurfaceID, vst3.platform_type.wayland_surface_id);
     abi.assertInterface(c.Steinberg_IPlugView, c.Steinberg_IPlugView_iid, vst3.IPlugView);
     abi.assertInterface(c.Steinberg_IPlugFrame, c.Steinberg_IPlugFrame_iid, vst3.IPlugFrame);
+    abi.assertCompatible(c.Steinberg_Linux_TimerInterval, vst3.linux.TimerInterval);
+    abi.assertCompatible(c.Steinberg_Linux_FileDescriptor, vst3.linux.FileDescriptor);
+    abi.assertInterface(c.Steinberg_Linux_IEventHandler, c.Steinberg_Linux_IEventHandler_iid, vst3.linux.IEventHandler);
+    abi.assertInterface(c.Steinberg_Linux_ITimerHandler, c.Steinberg_Linux_ITimerHandler_iid, vst3.linux.ITimerHandler);
+    abi.assertInterface(c.Steinberg_Linux_IRunLoop, c.Steinberg_Linux_IRunLoop_iid, vst3.linux.IRunLoop);
 }
