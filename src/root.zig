@@ -30,6 +30,9 @@ pub const infinite_tail = @import("vst/ivstaudioprocessor.zig").infinite_tail;
 pub const ProcessSetup = @import("vst/ivstaudioprocessor.zig").ProcessSetup;
 pub const AudioBusBuffers = @import("vst/ivstaudioprocessor.zig").AudioBusBuffers;
 pub const ProcessData = @import("vst/ivstaudioprocessor.zig").ProcessData;
+pub const IAudioProcessor = @import("vst/ivstaudioprocessor.zig").IAudioProcessor;
+pub const IAudioPresentationLatency = @import("vst/ivstaudioprocessor.zig").IAudioPresentationLatency;
+pub const IProcessContextRequirements = @import("vst/ivstaudioprocessor.zig").IProcessContextRequirements;
 
 pub const default_factory_flags = @import("vst/ivstcomponent.zig").default_factory_flags;
 pub const MediaType = @import("vst/ivstcomponent.zig").MediaType;

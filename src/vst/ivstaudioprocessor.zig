@@ -1,10 +1,17 @@
 const std = @import("std");
+const plugin_api = @import("../base/fplatform.zig").plugin_api;
+const TBool = @import("../base/ftypes.zig").TBool;
+const TResult = @import("../base/funknown.zig").TResult;
+const inlineUid = @import("../base/funknown.zig").inlineUid;
+const FUnknown = @import("../base/funknown.zig").FUnknown;
+const BusDirection = @import("ivstcomponent.zig").BusDirection;
 const IEventList = @import("ivstevents.zig").IEventList;
 const IParameterChanges = @import("ivstparameterchanges.zig").IParameterChanges;
 const ProcessContext = @import("ivstprocesscontext.zig").ProcessContext;
 const Sample32 = @import("vsttypes.zig").Sample32;
 const Sample64 = @import("vsttypes.zig").Sample64;
 const SampleRate = @import("vsttypes.zig").SampleRate;
+const SpeakerArrangement = @import("vsttypes.zig").SpeakerArrangement;
 
 pub const plug_type = struct {
     pub const fx = "Fx";
@@ -108,4 +115,68 @@ pub const ProcessData = extern struct {
     input_events: ?*IEventList,
     output_events: ?*IEventList,
     process_context: ?*ProcessContext,
+};
+
+pub const IAudioProcessor = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        setBusArrangements: *const fn (this_interface: *anyopaque, inputs: ?[*]SpeakerArrangement, num_ins: i32, outputs: ?[*]SpeakerArrangement, num_outs: i32) callconv(plugin_api) TResult,
+        getBusArrangement: *const fn (this_interface: *anyopaque, dir: BusDirection, index: i32, arr: *SpeakerArrangement) callconv(plugin_api) TResult,
+        canProcessSampleSize: *const fn (this_interface: *anyopaque, symbolic_sample_size: SymbolicSampleSizes) callconv(plugin_api) TResult,
+        getLatencySamples: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
+        setupProcessing: *const fn (this_interface: *anyopaque, setup: *ProcessSetup) callconv(plugin_api) TResult,
+        setProcessing: *const fn (this_interface: *anyopaque, state: TBool) callconv(plugin_api) TResult,
+        process: *const fn (this_interface: *anyopaque, data: *ProcessData) callconv(plugin_api) TResult,
+        getTailSamples: *const fn (this_interface: *anyopaque) callconv(plugin_api) u32,
+    };
+
+    pub const iid = inlineUid(0x42043F99, 0xB7DA453C, 0xA569E79D, 0x9AAEC33D);
+};
+
+pub const IAudioPresentationLatency = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        setAudioPresentationLatencySamples: *const fn (this_interface: *anyopaque, dir: BusDirection, bus_index: i32, latency_in_samples: u32) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0x309ECE78, 0xEB7D4FAE, 0x8B2225D9, 0x09FD08B6);
+};
+
+pub const IProcessContextRequirements = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        getProcessContextRequirements: *const fn (this_interface: *anyopaque) callconv(plugin_api) Flags,
+    };
+
+    pub const Flags = bitpack struct(u32) {
+        need_system_time: bool = false,
+        need_continous_time_samples: bool = false,
+        need_project_time_music: bool = false,
+        need_bar_position_music: bool = false,
+        need_cycle_music: bool = false,
+        need_samples_to_next_clock: bool = false,
+        need_tempo: bool = false,
+        need_time_signature: bool = false,
+        need_chord: bool = false,
+        need_frame_rate: bool = false,
+        need_transport_state: bool = false,
+        _: u21 = 0,
+    };
+
+    pub const iid = inlineUid(0x2A654303, 0xEF764E3D, 0x95B5FE83, 0x730EF6D0);
 };

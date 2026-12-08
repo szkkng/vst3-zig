@@ -63,4 +63,20 @@ comptime {
     abi.assertCompatible(c.Steinberg_Vst_ProcessSetup, vst3.ProcessSetup);
     abi.assertCompatible(c.Steinberg_Vst_AudioBusBuffers, vst3.AudioBusBuffers);
     abi.assertCompatible(c.Steinberg_Vst_ProcessData, vst3.ProcessData);
+    abi.assertInterface(c.Steinberg_Vst_IAudioProcessor, c.Steinberg_Vst_IAudioProcessor_iid, vst3.IAudioProcessor);
+    abi.assertInterface(c.Steinberg_Vst_IAudioPresentationLatency, c.Steinberg_Vst_IAudioPresentationLatency_iid, vst3.IAudioPresentationLatency);
+
+    abi.assertInterface(c.Steinberg_Vst_IProcessContextRequirements, c.Steinberg_Vst_IProcessContextRequirements_iid, vst3.IProcessContextRequirements);
+    const Flags = vst3.IProcessContextRequirements.Flags;
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedSystemTime, @backingInt(Flags{ .need_system_time = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedContinousTimeSamples, @backingInt(Flags{ .need_continous_time_samples = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedProjectTimeMusic, @backingInt(Flags{ .need_project_time_music = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedBarPositionMusic, @backingInt(Flags{ .need_bar_position_music = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedCycleMusic, @backingInt(Flags{ .need_cycle_music = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedSamplesToNextClock, @backingInt(Flags{ .need_samples_to_next_clock = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedTempo, @backingInt(Flags{ .need_tempo = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedTimeSignature, @backingInt(Flags{ .need_time_signature = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedChord, @backingInt(Flags{ .need_chord = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedFrameRate, @backingInt(Flags{ .need_frame_rate = true }));
+    abi.assertEqual(c.Steinberg_Vst_IProcessContextRequirements_Flags_kNeedTransportState, @backingInt(Flags{ .need_transport_state = true }));
 }
