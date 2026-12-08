@@ -14,6 +14,7 @@ const String128 = @import("vsttypes.zig").String128;
 const UnitID = @import("vsttypes.zig").UnitID;
 const ParamValue = @import("vsttypes.zig").ParamValue;
 const ParamID = @import("vsttypes.zig").ParamID;
+const CtrlNumber = @import("vsttypes.zig").CtrlNumber;
 
 pub const component_controller_class = "Component Controller Class";
 
@@ -184,4 +185,47 @@ pub const IEditController2 = extern struct {
     };
 
     pub const iid = inlineUid(0x7F4EFE59, 0xF3204967, 0xAC27A3AE, 0xAFB63038);
+};
+
+pub const IMidiMapping = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        getMidiControllerAssignment: *const fn (this_interface: *anyopaque, bus_index: i32, channel: i16, midi_controller_number: CtrlNumber, id: *ParamID) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0xDF0FF9F7, 0x49B74669, 0xB63AB732, 0x7ADBF5E5);
+};
+
+pub const IEditControllerHostEditing = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        beginEditFromHost: *const fn (this_interface: *anyopaque, param_id: ParamID) callconv(plugin_api) TResult,
+        endEditFromHost: *const fn (this_interface: *anyopaque, param_id: ParamID) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0xC1271208, 0x70594098, 0xB9DD34B3, 0x6BB0195E);
+};
+
+pub const IComponentHandlerSystemTime = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        getSystemTime: *const fn (this_interface: *anyopaque, system_time: *i64) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0xF9E53056, 0xD1554CD5, 0xB7695E1B, 0x7B0F7745);
 };

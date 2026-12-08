@@ -45,4 +45,7 @@ comptime {
         .linear = c.Steinberg_Vst_KnobModes_kLinearMode,
     });
     abi.assertInterface(c.Steinberg_Vst_IEditController2, c.Steinberg_Vst_IEditController2_iid, vst3.IEditController2);
+    abi.assertInterface(c.Steinberg_Vst_IMidiMapping, c.Steinberg_Vst_IMidiMapping_iid, vst3.IMidiMapping);
+    abi.assertInterface(c.Steinberg_Vst_IEditControllerHostEditing, c.Steinberg_Vst_IEditControllerHostEditing_iid, vst3.IEditControllerHostEditing);
+    abi.assertInterface(c.Steinberg_Vst_IComponentHandlerSystemTime, c.Steinberg_Vst_IComponentHandlerSystemTime_iid, vst3.IComponentHandlerSystemTime);
 }
