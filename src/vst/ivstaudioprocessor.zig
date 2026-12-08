@@ -13,6 +13,8 @@ const Sample64 = @import("vsttypes.zig").Sample64;
 const SampleRate = @import("vsttypes.zig").SampleRate;
 const SpeakerArrangement = @import("vsttypes.zig").SpeakerArrangement;
 
+pub const audio_effect_class = "Audio Module Class";
+
 pub const plug_type = struct {
     pub const fx = "Fx";
     pub const fx_analyzer = "Fx|Analyzer";
