@@ -58,6 +58,9 @@ pub const IComponentHandler = @import("vst/ivsteditcontroller.zig").IComponentHa
 pub const IComponentHandler2 = @import("vst/ivsteditcontroller.zig").IComponentHandler2;
 pub const IComponentHandlerBusActivation = @import("vst/ivsteditcontroller.zig").IComponentHandlerBusActivation;
 pub const IProgress = @import("vst/ivsteditcontroller.zig").IProgress;
+pub const IEditController = @import("vst/ivsteditcontroller.zig").IEditController;
+pub const KnobMode = @import("vst/ivsteditcontroller.zig").KnobMode;
+pub const IEditController2 = @import("vst/ivsteditcontroller.zig").IEditController2;
 
 pub const note_id_user_range = @import("vst/ivstevents.zig").note_id_user_range;
 pub const NoteOnEvent = @import("vst/ivstevents.zig").NoteOnEvent;

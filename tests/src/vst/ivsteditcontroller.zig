@@ -37,4 +37,12 @@ comptime {
         .ui_background_task = c.Steinberg_Vst_IProgress_ProgressType_UIBackgroundTask,
     });
     abi.assertCompatible(c.Steinberg_Vst_IProgress_ID, vst3.IProgress.ID);
+
+    abi.assertInterface(c.Steinberg_Vst_IEditController, c.Steinberg_Vst_IEditController_iid, vst3.IEditController);
+    abi.assertEnum(c.Steinberg_Vst_KnobMode, vst3.KnobMode, .{
+        .circular = c.Steinberg_Vst_KnobModes_kCircularMode,
+        .relativ_circular = c.Steinberg_Vst_KnobModes_kRelativCircularMode,
+        .linear = c.Steinberg_Vst_KnobModes_kLinearMode,
+    });
+    abi.assertInterface(c.Steinberg_Vst_IEditController2, c.Steinberg_Vst_IEditController2_iid, vst3.IEditController2);
 }

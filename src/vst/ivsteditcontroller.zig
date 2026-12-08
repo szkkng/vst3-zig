@@ -4,8 +4,12 @@ const FIDString = @import("../base/ftypes.zig").FIDString;
 const TResult = @import("../base/funknown.zig").TResult;
 const inlineUid = @import("../base/funknown.zig").inlineUid;
 const FUnknown = @import("../base/funknown.zig").FUnknown;
+const IBStream = @import("../base/ibstream.zig").IBStream;
+const IPluginBase = @import("../base/ipluginbase.zig").IPluginBase;
+const IPlugView = @import("../gui/iplugview.zig").IPlugView;
 const MediaType = @import("ivstcomponent.zig").MediaType;
 const BusDirection = @import("ivstcomponent.zig").BusDirection;
+const TChar = @import("vsttypes.zig").TChar;
 const String128 = @import("vsttypes.zig").String128;
 const UnitID = @import("vsttypes.zig").UnitID;
 const ParamValue = @import("vsttypes.zig").ParamValue;
@@ -128,4 +132,56 @@ pub const IProgress = extern struct {
     };
 
     pub const iid = inlineUid(0x00C9DC5B, 0x9D904254, 0x91A388C8, 0xB4E91B69);
+};
+
+pub const IEditController = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        initialize: @FieldType(IPluginBase.VTable, "initialize"),
+        terminate: @FieldType(IPluginBase.VTable, "terminate"),
+
+        setComponentState: *const fn (this_interface: *anyopaque, state: ?*IBStream) callconv(plugin_api) TResult,
+        setState: *const fn (this_interface: *anyopaque, state: ?*IBStream) callconv(plugin_api) TResult,
+        getState: *const fn (this_interface: *anyopaque, state: ?*IBStream) callconv(plugin_api) TResult,
+        getParameterCount: *const fn (this_interface: *anyopaque) callconv(plugin_api) i32,
+        getParameterInfo: *const fn (this_interface: *anyopaque, param_index: i32, info: *ParameterInfo) callconv(plugin_api) TResult,
+        getParamStringByValue: *const fn (this_interface: *anyopaque, id: ParamID, value_normalized: ParamValue, string: *String128) callconv(plugin_api) TResult,
+        getParamValueByString: *const fn (this_interface: *anyopaque, id: ParamID, string: ?[*:0]TChar, value_normalized: *ParamValue) callconv(plugin_api) TResult,
+        normalizedParamToPlain: *const fn (this_interface: *anyopaque, id: ParamID, value_normalized: ParamValue) callconv(plugin_api) ParamValue,
+        plainParamToNormalized: *const fn (this_interface: *anyopaque, id: ParamID, plain_value: ParamValue) callconv(plugin_api) ParamValue,
+        getParamNormalized: *const fn (this_interface: *anyopaque, id: ParamID) callconv(plugin_api) ParamValue,
+        setParamNormalized: *const fn (this_interface: *anyopaque, id: ParamID, value: ParamValue) callconv(plugin_api) TResult,
+        setComponentHandler: *const fn (this_interface: *anyopaque, handler: ?*IComponentHandler) callconv(plugin_api) TResult,
+        createView: *const fn (this_interface: *anyopaque, name: ?FIDString) callconv(plugin_api) ?*IPlugView,
+    };
+
+    pub const iid = inlineUid(0xDCD7BBE3, 0x7742448D, 0xA874AACC, 0x979C759E);
+};
+
+pub const KnobMode = enum(i32) {
+    circular = 0,
+    relativ_circular,
+    linear,
+    _,
+};
+
+pub const IEditController2 = extern struct {
+    vtable: *const VTable,
+
+    pub const VTable = extern struct {
+        queryInterface: @FieldType(FUnknown.VTable, "queryInterface"),
+        addRef: @FieldType(FUnknown.VTable, "addRef"),
+        release: @FieldType(FUnknown.VTable, "release"),
+
+        setKnobMode: *const fn (this_interface: *anyopaque, mode: KnobMode) callconv(plugin_api) TResult,
+        openHelp: *const fn (this_interface: *anyopaque, only_check: TBool) callconv(plugin_api) TResult,
+        openAboutBox: *const fn (this_interface: *anyopaque, only_check: TBool) callconv(plugin_api) TResult,
+    };
+
+    pub const iid = inlineUid(0x7F4EFE59, 0xF3204967, 0xAC27A3AE, 0xAFB63038);
 };
