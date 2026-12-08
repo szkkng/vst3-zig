@@ -50,6 +50,15 @@ pub const IoMode = @import("vst/ivstcomponent.zig").IoMode;
 pub const RoutingInfo = @import("vst/ivstcomponent.zig").RoutingInfo;
 pub const IComponent = @import("vst/ivstcomponent.zig").IComponent;
 
+pub const component_controller_class = @import("vst/ivsteditcontroller.zig").component_controller_class;
+pub const ParameterInfo = @import("vst/ivsteditcontroller.zig").ParameterInfo;
+pub const view_type = @import("vst/ivsteditcontroller.zig").view_type;
+pub const RestartFlags = @import("vst/ivsteditcontroller.zig").RestartFlags;
+pub const IComponentHandler = @import("vst/ivsteditcontroller.zig").IComponentHandler;
+pub const IComponentHandler2 = @import("vst/ivsteditcontroller.zig").IComponentHandler2;
+pub const IComponentHandlerBusActivation = @import("vst/ivsteditcontroller.zig").IComponentHandlerBusActivation;
+pub const IProgress = @import("vst/ivsteditcontroller.zig").IProgress;
+
 pub const note_id_user_range = @import("vst/ivstevents.zig").note_id_user_range;
 pub const NoteOnEvent = @import("vst/ivstevents.zig").NoteOnEvent;
 pub const NoteOffEvent = @import("vst/ivstevents.zig").NoteOffEvent;

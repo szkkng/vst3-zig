@@ -6,6 +6,7 @@ comptime {
     _ = @import("gui/iplugview.zig");
     _ = @import("vst/ivstaudioprocessor.zig");
     _ = @import("vst/ivstcomponent.zig");
+    _ = @import("vst/ivsteditcontroller.zig");
     _ = @import("vst/ivstevents.zig");
     _ = @import("vst/ivstnoteexpression.zig");
     _ = @import("vst/ivstparameterchanges.zig");
