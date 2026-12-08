@@ -3,6 +3,7 @@ comptime {
     _ = @import("base/funknown.zig");
     _ = @import("base/ibstream.zig");
     _ = @import("base/ipluginbase.zig");
+    _ = @import("gui/iplugview.zig");
     _ = @import("vst/ivstaudioprocessor.zig");
     _ = @import("vst/ivstcomponent.zig");
     _ = @import("vst/ivstevents.zig");

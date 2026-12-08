@@ -21,6 +21,11 @@ pub const IPluginFactory2 = @import("base/ipluginbase.zig").IPluginFactory2;
 pub const PClassInfoW = @import("base/ipluginbase.zig").PClassInfoW;
 pub const IPluginFactory3 = @import("base/ipluginbase.zig").IPluginFactory3;
 
+pub const ViewRect = @import("gui/iplugview.zig").ViewRect;
+pub const platform_type = @import("gui/iplugview.zig").platform_type;
+pub const IPlugView = @import("gui/iplugview.zig").IPlugView;
+pub const IPlugFrame = @import("gui/iplugview.zig").IPlugFrame;
+
 pub const plug_type = @import("vst/ivstaudioprocessor.zig").plug_type;
 pub const ComponentFlags = @import("vst/ivstaudioprocessor.zig").ComponentFlags;
 pub const SymbolicSampleSizes = @import("vst/ivstaudioprocessor.zig").SymbolicSampleSizes;
