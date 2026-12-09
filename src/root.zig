@@ -44,6 +44,8 @@ pub const IAudioProcessor = @import("vst/ivstaudioprocessor.zig").IAudioProcesso
 pub const IAudioPresentationLatency = @import("vst/ivstaudioprocessor.zig").IAudioPresentationLatency;
 pub const IProcessContextRequirements = @import("vst/ivstaudioprocessor.zig").IProcessContextRequirements;
 
+pub const IAutomationState = @import("vst/ivstautomationstate.zig").IAutomationState;
+
 pub const default_factory_flags = @import("vst/ivstcomponent.zig").default_factory_flags;
 pub const MediaType = @import("vst/ivstcomponent.zig").MediaType;
 pub const BusDirection = @import("vst/ivstcomponent.zig").BusDirection;
