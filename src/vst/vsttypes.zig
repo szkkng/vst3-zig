@@ -28,9 +28,6 @@ pub const Sample32 = f32;
 pub const Sample64 = f64;
 pub const SampleRate = f64;
 
-pub const SpeakerArrangement = u64;
-pub const Speaker = u64;
-
 pub const sdk_version = struct {
     pub const string = "VST 3.8.1";
 

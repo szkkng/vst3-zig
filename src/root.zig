@@ -95,6 +95,9 @@ pub const FrameRate = @import("vst/ivstprocesscontext.zig").FrameRate;
 pub const Chord = @import("vst/ivstprocesscontext.zig").Chord;
 pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
 
+pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
+pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
+
 pub const TChar = @import("vst/vsttypes.zig").TChar;
 pub const String128 = @import("vst/vsttypes.zig").String128;
 pub const CString = @import("vst/vsttypes.zig").CString;
@@ -113,6 +116,4 @@ pub const step_count = @import("vst/vsttypes.zig").step_count;
 pub const Sample32 = @import("vst/vsttypes.zig").Sample32;
 pub const Sample64 = @import("vst/vsttypes.zig").Sample64;
 pub const SampleRate = @import("vst/vsttypes.zig").SampleRate;
-pub const SpeakerArrangement = @import("vst/vsttypes.zig").SpeakerArrangement;
-pub const Speaker = @import("vst/vsttypes.zig").Speaker;
 pub const sdk_version = @import("vst/vsttypes.zig").sdk_version;

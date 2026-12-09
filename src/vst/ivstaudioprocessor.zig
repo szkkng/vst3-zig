@@ -8,10 +8,10 @@ const BusDirection = @import("ivstcomponent.zig").BusDirection;
 const IEventList = @import("ivstevents.zig").IEventList;
 const IParameterChanges = @import("ivstparameterchanges.zig").IParameterChanges;
 const ProcessContext = @import("ivstprocesscontext.zig").ProcessContext;
+const SpeakerArrangement = @import("vstspeaker.zig").SpeakerArrangement;
 const Sample32 = @import("vsttypes.zig").Sample32;
 const Sample64 = @import("vsttypes.zig").Sample64;
 const SampleRate = @import("vsttypes.zig").SampleRate;
-const SpeakerArrangement = @import("vsttypes.zig").SpeakerArrangement;
 
 pub const audio_effect_class = "Audio Module Class";
 

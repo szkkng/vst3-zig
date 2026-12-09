@@ -22,8 +22,6 @@ comptime {
     abi.assertCompatible(c.Steinberg_Vst_Sample32, vst3.Sample32);
     abi.assertCompatible(c.Steinberg_Vst_Sample64, vst3.Sample64);
     abi.assertCompatible(c.Steinberg_Vst_SampleRate, vst3.SampleRate);
-    abi.assertCompatible(c.Steinberg_Vst_SpeakerArrangement, vst3.SpeakerArrangement);
-    abi.assertCompatible(c.Steinberg_Vst_Speaker, vst3.Speaker);
     abi.assertEqualStrings(c.Steinberg_Vst_SDKVersionString, vst3.sdk_version.string);
     abi.assertEqual(c.Steinberg_Vst_SDKVersionMajor, vst3.sdk_version.major);
     abi.assertEqual(c.Steinberg_Vst_SDKVersionMinor, vst3.sdk_version.minor);
