@@ -62,6 +62,15 @@ pub const IContextMenuTarget = @import("vst/ivstcontextmenu.zig").IContextMenuTa
 pub const IContextMenuItem = @import("vst/ivstcontextmenu.zig").IContextMenuItem;
 pub const IContextMenu = @import("vst/ivstcontextmenu.zig").IContextMenu;
 
+pub const DataExchangeQueueID = @import("vst/ivstdataexchange.zig").DataExchangeQueueID;
+pub const DataExchangeBlockID = @import("vst/ivstdataexchange.zig").DataExchangeBlockID;
+pub const DataExchangeUserContextID = @import("vst/ivstdataexchange.zig").DataExchangeUserContextID;
+pub const invalid_data_exchange_queue_id = @import("vst/ivstdataexchange.zig").invalid_data_exchange_queue_id;
+pub const invalid_data_exchange_block_id = @import("vst/ivstdataexchange.zig").invalid_data_exchange_block_id;
+pub const DataExchangeBlock = @import("vst/ivstdataexchange.zig").DataExchangeBlock;
+pub const IDataExchangeHandler = @import("vst/ivstdataexchange.zig").IDataExchangeHandler;
+pub const IDataExchangeReceiver = @import("vst/ivstdataexchange.zig").IDataExchangeReceiver;
+
 pub const component_controller_class = @import("vst/ivsteditcontroller.zig").component_controller_class;
 pub const ParameterInfo = @import("vst/ivsteditcontroller.zig").ParameterInfo;
 pub const view_type = @import("vst/ivsteditcontroller.zig").view_type;

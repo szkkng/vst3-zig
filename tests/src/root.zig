@@ -10,6 +10,7 @@ comptime {
     _ = @import("vst/ivstchannelcontextinfo.zig");
     _ = @import("vst/ivstcomponent.zig");
     _ = @import("vst/ivstcontextmenu.zig");
+    _ = @import("vst/ivstdataexchange.zig");
     _ = @import("vst/ivsteditcontroller.zig");
     _ = @import("vst/ivstevents.zig");
     _ = @import("vst/ivsthostapplication.zig");
