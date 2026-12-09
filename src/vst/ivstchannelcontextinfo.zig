@@ -19,10 +19,11 @@ pub const channel_context = struct {
         pub const iid = inlineUid(0x0F194781, 0x8D984ADA, 0xBBA0C1EF, 0xC011D8D0);
     };
 
-    pub const plugin_location = struct {
-        pub const pre_volume_fader = 0;
-        pub const post_volume_fader = 1;
-        pub const used_as_panner = 2;
+    pub const PluginLocation = enum(i64) {
+        pre_volume_fader = 0,
+        post_volume_fader,
+        used_as_panner,
+        _,
     };
 
     pub const ColorSpec = u32;
