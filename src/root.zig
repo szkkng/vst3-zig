@@ -79,6 +79,12 @@ pub const LegacyMIDICCOutEvent = @import("vst/ivstevents.zig").LegacyMIDICCOutEv
 pub const Event = @import("vst/ivstevents.zig").Event;
 pub const IEventList = @import("vst/ivstevents.zig").IEventList;
 
+pub const IHostApplication = @import("vst/ivsthostapplication.zig").IHostApplication;
+pub const IVst3ToVst2Wrapper = @import("vst/ivsthostapplication.zig").IVst3ToVst2Wrapper;
+pub const IVst3ToAUWrapper = @import("vst/ivsthostapplication.zig").IVst3ToAUWrapper;
+pub const IVst3ToAAXWrapper = @import("vst/ivsthostapplication.zig").IVst3ToAAXWrapper;
+pub const IVst3WrapperMPESupport = @import("vst/ivsthostapplication.zig").IVst3WrapperMPESupport;
+
 pub const IMessage = @import("vst/ivstmessage.zig").IMessage;
 pub const IConnectionPoint = @import("vst/ivstmessage.zig").IConnectionPoint;
 
