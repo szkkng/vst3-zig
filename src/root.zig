@@ -57,6 +57,11 @@ pub const IoMode = @import("vst/ivstcomponent.zig").IoMode;
 pub const RoutingInfo = @import("vst/ivstcomponent.zig").RoutingInfo;
 pub const IComponent = @import("vst/ivstcomponent.zig").IComponent;
 
+pub const IComponentHandler3 = @import("vst/ivstcontextmenu.zig").IComponentHandler3;
+pub const IContextMenuTarget = @import("vst/ivstcontextmenu.zig").IContextMenuTarget;
+pub const IContextMenuItem = @import("vst/ivstcontextmenu.zig").IContextMenuItem;
+pub const IContextMenu = @import("vst/ivstcontextmenu.zig").IContextMenu;
+
 pub const component_controller_class = @import("vst/ivsteditcontroller.zig").component_controller_class;
 pub const ParameterInfo = @import("vst/ivsteditcontroller.zig").ParameterInfo;
 pub const view_type = @import("vst/ivsteditcontroller.zig").view_type;
