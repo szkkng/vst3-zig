@@ -112,6 +112,8 @@ pub const IConnectionPoint = @import("vst/ivstmessage.zig").IConnectionPoint;
 
 pub const controller_numbers = @import("vst/ivstmidicontrollers.zig").controller_numbers;
 
+pub const IMidiLearn = @import("vst/ivstmidilearn.zig").IMidiLearn;
+
 pub const NoteExpressionTypeID = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeID;
 pub const NoteExpressionValue = @import("vst/ivstnoteexpression.zig").NoteExpressionValue;
 pub const NoteExpressionValueDescription = @import("vst/ivstnoteexpression.zig").NoteExpressionValueDescription;
