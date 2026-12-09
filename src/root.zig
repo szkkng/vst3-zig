@@ -46,6 +46,8 @@ pub const IProcessContextRequirements = @import("vst/ivstaudioprocessor.zig").IP
 
 pub const IAutomationState = @import("vst/ivstautomationstate.zig").IAutomationState;
 
+pub const channel_context = @import("vst/ivstchannelcontextinfo.zig").channel_context;
+
 pub const default_factory_flags = @import("vst/ivstcomponent.zig").default_factory_flags;
 pub const MediaType = @import("vst/ivstcomponent.zig").MediaType;
 pub const BusDirection = @import("vst/ivstcomponent.zig").BusDirection;
