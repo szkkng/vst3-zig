@@ -27,6 +27,9 @@ pub const IPlugView = @import("gui/iplugview.zig").IPlugView;
 pub const IPlugFrame = @import("gui/iplugview.zig").IPlugFrame;
 pub const linux = @import("gui/iplugview.zig").linux;
 
+pub const IAttributeList = @import("vst/ivstattributes.zig").IAttributeList;
+pub const IStreamAttributes = @import("vst/ivstattributes.zig").IStreamAttributes;
+
 pub const audio_effect_class = @import("vst/ivstaudioprocessor.zig").audio_effect_class;
 pub const plug_type = @import("vst/ivstaudioprocessor.zig").plug_type;
 pub const ComponentFlags = @import("vst/ivstaudioprocessor.zig").ComponentFlags;
