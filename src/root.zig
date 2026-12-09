@@ -79,6 +79,9 @@ pub const LegacyMIDICCOutEvent = @import("vst/ivstevents.zig").LegacyMIDICCOutEv
 pub const Event = @import("vst/ivstevents.zig").Event;
 pub const IEventList = @import("vst/ivstevents.zig").IEventList;
 
+pub const IMessage = @import("vst/ivstmessage.zig").IMessage;
+pub const IConnectionPoint = @import("vst/ivstmessage.zig").IConnectionPoint;
+
 pub const controller_numbers = @import("vst/ivstmidicontrollers.zig").controller_numbers;
 
 pub const NoteExpressionTypeID = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeID;

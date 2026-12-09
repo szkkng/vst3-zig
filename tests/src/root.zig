@@ -9,6 +9,7 @@ comptime {
     _ = @import("vst/ivstcomponent.zig");
     _ = @import("vst/ivsteditcontroller.zig");
     _ = @import("vst/ivstevents.zig");
+    _ = @import("vst/ivstmessage.zig");
     _ = @import("vst/ivstmidicontrollers.zig");
     _ = @import("vst/ivstnoteexpression.zig");
     _ = @import("vst/ivstparameterchanges.zig");
