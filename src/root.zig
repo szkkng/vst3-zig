@@ -103,6 +103,10 @@ pub const IVst3ToAUWrapper = @import("vst/ivsthostapplication.zig").IVst3ToAUWra
 pub const IVst3ToAAXWrapper = @import("vst/ivsthostapplication.zig").IVst3ToAAXWrapper;
 pub const IVst3WrapperMPESupport = @import("vst/ivsthostapplication.zig").IVst3WrapperMPESupport;
 
+pub const IInterAppAudioHost = @import("vst/ivstinterappaudio.zig").IInterAppAudioHost;
+pub const IInterAppAudioConnectionNotification = @import("vst/ivstinterappaudio.zig").IInterAppAudioConnectionNotification;
+pub const IInterAppAudioPresetManager = @import("vst/ivstinterappaudio.zig").IInterAppAudioPresetManager;
+
 pub const IMessage = @import("vst/ivstmessage.zig").IMessage;
 pub const IConnectionPoint = @import("vst/ivstmessage.zig").IConnectionPoint;
 

@@ -14,6 +14,7 @@ comptime {
     _ = @import("vst/ivsteditcontroller.zig");
     _ = @import("vst/ivstevents.zig");
     _ = @import("vst/ivsthostapplication.zig");
+    _ = @import("vst/ivstinterappaudio.zig");
     _ = @import("vst/ivstmessage.zig");
     _ = @import("vst/ivstmidicontrollers.zig");
     _ = @import("vst/ivstnoteexpression.zig");
