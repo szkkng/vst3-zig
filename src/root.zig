@@ -97,6 +97,7 @@ pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
 
 pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
 pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
+pub const speaker_arr = @import("vst/vstspeaker.zig").speaker_arr;
 
 pub const TChar = @import("vst/vsttypes.zig").TChar;
 pub const String128 = @import("vst/vsttypes.zig").String128;
