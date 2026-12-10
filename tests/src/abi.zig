@@ -31,6 +31,7 @@ pub fn assertEqual(comptime expected: anytype, comptime actual: anytype) void {
 }
 
 pub fn assertEqualStrings(comptime expected: [*c]const c_char, comptime actual: [:0]const u8) void {
+    @setEvalBranchQuota(100_000);
     const c_string = std.mem.span(expected);
     const string: [c_string.len:0]u8 = @bitCast(c_string[0..c_string.len].*);
     if (!std.mem.eql(u8, &string, actual)) {
