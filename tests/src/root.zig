@@ -29,6 +29,7 @@ comptime {
     _ = @import("vst/ivstprefetchablesupport.zig");
     _ = @import("vst/ivstprocesscontext.zig");
     _ = @import("vst/ivstremapparamid.zig");
+    _ = @import("vst/ivstrepresentation.zig");
     _ = @import("vst/vstspeaker.zig");
     _ = @import("vst/vsttypes.zig");
 }

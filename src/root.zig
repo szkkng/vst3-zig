@@ -163,6 +163,9 @@ pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
 
 pub const IRemapParamID = @import("vst/ivstremapparamid.zig").IRemapParamID;
 
+pub const RepresentationInfo = @import("vst/ivstrepresentation.zig").RepresentationInfo;
+pub const IXmlRepresentationController = @import("vst/ivstrepresentation.zig").IXmlRepresentationController;
+
 pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
 pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
 pub const speaker_arr = @import("vst/vstspeaker.zig").speaker_arr;
