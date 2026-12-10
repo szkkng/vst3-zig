@@ -142,6 +142,9 @@ pub const note_on_orchestral_articulation = @import("vst/ivstnoteonorchestralart
 pub const IParamValueQueue = @import("vst/ivstparameterchanges.zig").IParamValueQueue;
 pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameterChanges;
 
+pub const function_name_type = @import("vst/ivstparameterfunctionname.zig").function_name_type;
+pub const IParameterFunctionName = @import("vst/ivstparameterfunctionname.zig").IParameterFunctionName;
+
 pub const FrameRate = @import("vst/ivstprocesscontext.zig").FrameRate;
 pub const Chord = @import("vst/ivstprocesscontext.zig").Chord;
 pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;

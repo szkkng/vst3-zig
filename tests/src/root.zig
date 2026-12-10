@@ -22,6 +22,7 @@ comptime {
     _ = @import("vst/ivstnoteexpression.zig");
     _ = @import("vst/ivstnoteonorchestralarticulationinfo.zig");
     _ = @import("vst/ivstparameterchanges.zig");
+    _ = @import("vst/ivstparameterfunctionname.zig");
     _ = @import("vst/ivstprocesscontext.zig");
     _ = @import("vst/vstspeaker.zig");
     _ = @import("vst/vsttypes.zig");
