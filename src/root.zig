@@ -188,6 +188,9 @@ pub const IUnitInfo = @import("vst/ivstunits.zig").IUnitInfo;
 pub const IProgramListData = @import("vst/ivstunits.zig").IProgramListData;
 pub const IUnitData = @import("vst/ivstunits.zig").IUnitData;
 
+pub const preset_attributes = @import("vst/vstpresetkeys.zig").preset_attributes;
+pub const state_type = @import("vst/vstpresetkeys.zig").state_type;
+
 pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
 pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
 pub const speaker_arr = @import("vst/vstspeaker.zig").speaker_arr;
