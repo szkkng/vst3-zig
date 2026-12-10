@@ -275,3 +275,86 @@ pub const musical_style = struct {
     pub const world_ethnic_south_america = "World/Ethnic|South America";
     pub const world_ethnic_australia = "World/Ethnic|Australia";
 };
+
+pub const musical_character = struct {
+    pub const mono = "Mono";
+    pub const poly = "Poly";
+
+    pub const split = "Split";
+    pub const layer = "Layer";
+
+    pub const glide = "Glide";
+    pub const glissando = "Glissando";
+
+    pub const major = "Major";
+    pub const minor = "Minor";
+
+    pub const single = "Single";
+    pub const ensemble = "Ensemble";
+
+    pub const acoustic = "Acoustic";
+    pub const electric = "Electric";
+
+    pub const analog = "Analog";
+    pub const digital = "Digital";
+
+    pub const vintage = "Vintage";
+    pub const modern = "Modern";
+
+    pub const old = "Old";
+    pub const new = "New";
+
+    pub const clean = "Clean";
+    pub const distorted = "Distorted";
+
+    pub const dry = "Dry";
+    pub const processed = "Processed";
+
+    pub const harmonic = "Harmonic";
+    pub const dissonant = "Dissonant";
+
+    pub const clear = "Clear";
+    pub const noisy = "Noisy";
+
+    pub const thin = "Thin";
+    pub const rich = "Rich";
+
+    pub const dark = "Dark";
+    pub const bright = "Bright";
+
+    pub const cold = "Cold";
+    pub const warm = "Warm";
+
+    pub const metallic = "Metallic";
+    pub const wooden = "Wooden";
+
+    pub const glass = "Glass";
+    pub const plastic = "Plastic";
+
+    pub const percussive = "Percussive";
+    pub const soft = "Soft";
+
+    pub const fast = "Fast";
+    pub const slow = "Slow";
+
+    pub const short = "Short";
+    pub const long = "Long";
+
+    pub const attack = "Attack";
+    pub const release = "Release";
+
+    pub const decay = "Decay";
+    pub const sustain = "Sustain";
+
+    pub const fast_attack = "Fast Attack";
+    pub const slow_attack = "Slow Attack";
+
+    pub const short_release = "Short Release";
+    pub const long_release = "Long Release";
+
+    pub const static = "Static";
+    pub const moving = "Moving";
+
+    pub const loop = "Loop";
+    pub const one_shot = "One Shot";
+};

@@ -218,6 +218,7 @@ pub const preset_attributes = vstpresetkeys.preset_attributes;
 pub const state_type = vstpresetkeys.state_type;
 pub const musical_instrument = vstpresetkeys.musical_instrument;
 pub const musical_style = vstpresetkeys.musical_style;
+pub const musical_character = vstpresetkeys.musical_character;
 
 const vstspeaker = @import("vst/vstspeaker.zig");
 pub const SpeakerArrangement = vstspeaker.SpeakerArrangement;
