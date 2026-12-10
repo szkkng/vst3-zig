@@ -154,6 +154,9 @@ pub const IPlugInterfaceSupport = @import("vst/ivstpluginterfacesupport.zig").IP
 
 pub const IParameterFinder = @import("vst/ivstplugview.zig").IParameterFinder;
 
+pub const PrefetchableSupport = @import("vst/ivstprefetchablesupport.zig").PrefetchableSupport;
+pub const IPrefetchableSupport = @import("vst/ivstprefetchablesupport.zig").IPrefetchableSupport;
+
 pub const FrameRate = @import("vst/ivstprocesscontext.zig").FrameRate;
 pub const Chord = @import("vst/ivstprocesscontext.zig").Chord;
 pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
