@@ -31,6 +31,7 @@ comptime {
     _ = @import("vst/ivstremapparamid.zig");
     _ = @import("vst/ivstrepresentation.zig");
     _ = @import("vst/ivsttransportcontrol.zig");
+    _ = @import("vst/ivstunits.zig");
     _ = @import("vst/vstspeaker.zig");
     _ = @import("vst/vsttypes.zig");
 }

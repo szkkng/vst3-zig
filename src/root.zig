@@ -176,6 +176,18 @@ pub const TransportPositionType = @import("vst/ivsttransportcontrol.zig").Transp
 pub const TransportPosition = @import("vst/ivsttransportcontrol.zig").TransportPosition;
 pub const ITransportControl = @import("vst/ivsttransportcontrol.zig").ITransportControl;
 
+pub const root_unit_id = @import("vst/ivstunits.zig").root_unit_id;
+pub const no_parent_unit_id = @import("vst/ivstunits.zig").no_parent_unit_id;
+pub const no_program_list_id = @import("vst/ivstunits.zig").no_program_list_id;
+pub const UnitInfo = @import("vst/ivstunits.zig").UnitInfo;
+pub const ProgramListInfo = @import("vst/ivstunits.zig").ProgramListInfo;
+pub const all_program_invalid = @import("vst/ivstunits.zig").all_program_invalid;
+pub const IUnitHandler = @import("vst/ivstunits.zig").IUnitHandler;
+pub const IUnitHandler2 = @import("vst/ivstunits.zig").IUnitHandler2;
+pub const IUnitInfo = @import("vst/ivstunits.zig").IUnitInfo;
+pub const IProgramListData = @import("vst/ivstunits.zig").IProgramListData;
+pub const IUnitData = @import("vst/ivstunits.zig").IUnitData;
+
 pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
 pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
 pub const speaker_arr = @import("vst/vstspeaker.zig").speaker_arr;
