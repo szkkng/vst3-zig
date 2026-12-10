@@ -25,6 +25,10 @@ pub const IPluginFactory2 = ipluginbase.IPluginFactory2;
 pub const PClassInfoW = ipluginbase.PClassInfoW;
 pub const IPluginFactory3 = ipluginbase.IPluginFactory3;
 
+const iplugincompatibility = @import("base/iplugincompatibility.zig");
+pub const plugin_compatibility_class = iplugincompatibility.plugin_compatibility_class;
+pub const IPluginCompatibility = iplugincompatibility.IPluginCompatibility;
+
 const keycodes = @import("base/keycodes.zig");
 pub const virtual_key_codes = keycodes.virtual_key_codes;
 pub const KeyModifier = keycodes.KeyModifier;
