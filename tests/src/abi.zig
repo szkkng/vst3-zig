@@ -51,6 +51,7 @@ fn compare(comptime CType: type, comptime ZigType: type, comptime parents: []con
     if (CType == ZigType) return;
     if (CType == c_char and (ZigType == u8 or ZigType == i8)) return;
     if (CType == i16 and ZigType == u16) return;
+    if (CType == c_uint and ZigType == i32) return;
     if (CType == vst3_c_api.Steinberg_Vst_Event and builtin.os.tag == .windows and @bitSizeOf(usize) != 64) return;
 
     const c = @typeInfo(CType);

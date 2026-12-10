@@ -18,6 +18,7 @@ comptime {
     _ = @import("vst/ivstmessage.zig");
     _ = @import("vst/ivstmidicontrollers.zig");
     _ = @import("vst/ivstmidilearn.zig");
+    _ = @import("vst/ivstmidimapping2.zig");
     _ = @import("vst/ivstnoteexpression.zig");
     _ = @import("vst/ivstparameterchanges.zig");
     _ = @import("vst/ivstprocesscontext.zig");

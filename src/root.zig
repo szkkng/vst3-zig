@@ -114,6 +114,17 @@ pub const controller_numbers = @import("vst/ivstmidicontrollers.zig").controller
 
 pub const IMidiLearn = @import("vst/ivstmidilearn.zig").IMidiLearn;
 
+pub const MidiGroup = @import("vst/ivstmidimapping2.zig").MidiGroup;
+pub const MidiChannel = @import("vst/ivstmidimapping2.zig").MidiChannel;
+pub const BusIndex = @import("vst/ivstmidimapping2.zig").BusIndex;
+pub const Midi2Controller = @import("vst/ivstmidimapping2.zig").Midi2Controller;
+pub const Midi2ControllerParamIDAssignment = @import("vst/ivstmidimapping2.zig").Midi2ControllerParamIDAssignment;
+pub const Midi2ControllerParamIDAssignmentList = @import("vst/ivstmidimapping2.zig").Midi2ControllerParamIDAssignmentList;
+pub const Midi1ControllerParamIDAssignment = @import("vst/ivstmidimapping2.zig").Midi1ControllerParamIDAssignment;
+pub const Midi1ControllerParamIDAssignmentList = @import("vst/ivstmidimapping2.zig").Midi1ControllerParamIDAssignmentList;
+pub const IMidiMapping2 = @import("vst/ivstmidimapping2.zig").IMidiMapping2;
+pub const IMidiLearn2 = @import("vst/ivstmidimapping2.zig").IMidiLearn2;
+
 pub const NoteExpressionTypeID = @import("vst/ivstnoteexpression.zig").NoteExpressionTypeID;
 pub const NoteExpressionValue = @import("vst/ivstnoteexpression.zig").NoteExpressionValue;
 pub const NoteExpressionValueDescription = @import("vst/ivstnoteexpression.zig").NoteExpressionValueDescription;
