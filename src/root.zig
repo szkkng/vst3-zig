@@ -32,6 +32,8 @@ pub const IPlugView = iplugview.IPlugView;
 pub const IPlugFrame = iplugview.IPlugFrame;
 pub const linux = iplugview.linux;
 
+pub const IPlugViewContentScaleSupport = @import("gui/iplugviewcontentscalesupport.zig").IPlugViewContentScaleSupport;
+
 const ivstattributes = @import("vst/ivstattributes.zig");
 pub const IAttributeList = ivstattributes.IAttributeList;
 pub const IStreamAttributes = ivstattributes.IStreamAttributes;
