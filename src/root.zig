@@ -172,6 +172,10 @@ pub const attributes_function = @import("vst/ivstrepresentation.zig").attributes
 pub const attributes_style = @import("vst/ivstrepresentation.zig").attributes_style;
 pub const attributes_flags = @import("vst/ivstrepresentation.zig").attributes_flags;
 
+pub const TransportPositionType = @import("vst/ivsttransportcontrol.zig").TransportPositionType;
+pub const TransportPosition = @import("vst/ivsttransportcontrol.zig").TransportPosition;
+pub const ITransportControl = @import("vst/ivsttransportcontrol.zig").ITransportControl;
+
 pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
 pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
 pub const speaker_arr = @import("vst/vstspeaker.zig").speaker_arr;
