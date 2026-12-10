@@ -4,6 +4,7 @@ const FIDString = @import("../base/ftypes.zig").FIDString;
 const TResult = @import("../base/funknown.zig").TResult;
 const inlineUid = @import("../base/funknown.zig").inlineUid;
 const FUnknown = @import("../base/funknown.zig").FUnknown;
+const KeyModifier = @import("../base/keycodes.zig").KeyModifier;
 
 pub const ViewRect = extern struct {
     left: i32,
@@ -33,8 +34,8 @@ pub const IPlugView = extern struct {
         attached: *const fn (this_interface: *anyopaque, parent: ?*anyopaque, @"type": ?FIDString) callconv(plugin_api) TResult,
         removed: *const fn (this_interface: *anyopaque) callconv(plugin_api) TResult,
         onWheel: *const fn (this_interface: *anyopaque, distance: f32) callconv(plugin_api) TResult,
-        onKeyDown: *const fn (this_interface: *anyopaque, key: u16, key_code: i16, modifiers: i16) callconv(plugin_api) TResult,
-        onKeyUp: *const fn (this_interface: *anyopaque, key: u16, key_code: i16, modifiers: i16) callconv(plugin_api) TResult,
+        onKeyDown: *const fn (this_interface: *anyopaque, key: u16, key_code: i16, modifiers: KeyModifier) callconv(plugin_api) TResult,
+        onKeyUp: *const fn (this_interface: *anyopaque, key: u16, key_code: i16, modifiers: KeyModifier) callconv(plugin_api) TResult,
         getSize: *const fn (this_interface: *anyopaque, size: *ViewRect) callconv(plugin_api) TResult,
         onSize: *const fn (this_interface: *anyopaque, new_size: ?*ViewRect) callconv(plugin_api) TResult,
         onFocus: *const fn (this_interface: *anyopaque, state: TBool) callconv(plugin_api) TResult,

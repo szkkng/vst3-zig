@@ -25,6 +25,10 @@ pub const IPluginFactory2 = ipluginbase.IPluginFactory2;
 pub const PClassInfoW = ipluginbase.PClassInfoW;
 pub const IPluginFactory3 = ipluginbase.IPluginFactory3;
 
+const keycodes = @import("base/keycodes.zig");
+pub const virtual_key_codes = keycodes.virtual_key_codes;
+pub const KeyModifier = keycodes.KeyModifier;
+
 const iplugview = @import("gui/iplugview.zig");
 pub const ViewRect = iplugview.ViewRect;
 pub const platform_type = iplugview.platform_type;
