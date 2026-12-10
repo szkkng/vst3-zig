@@ -137,6 +137,8 @@ pub const KeyswitchTypeID = @import("vst/ivstnoteexpression.zig").KeyswitchTypeI
 pub const KeyswitchInfo = @import("vst/ivstnoteexpression.zig").KeyswitchInfo;
 pub const IKeyswitchController = @import("vst/ivstnoteexpression.zig").IKeyswitchController;
 
+pub const note_on_orchestral_articulation = @import("vst/ivstnoteonorchestralarticulationinfo.zig").note_on_orchestral_articulation;
+
 pub const IParamValueQueue = @import("vst/ivstparameterchanges.zig").IParamValueQueue;
 pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameterChanges;
 
