@@ -165,6 +165,12 @@ pub const IRemapParamID = @import("vst/ivstremapparamid.zig").IRemapParamID;
 
 pub const RepresentationInfo = @import("vst/ivstrepresentation.zig").RepresentationInfo;
 pub const IXmlRepresentationController = @import("vst/ivstrepresentation.zig").IXmlRepresentationController;
+pub const layer_type = @import("vst/ivstrepresentation.zig").layer_type;
+pub const curve_type = @import("vst/ivstrepresentation.zig").curve_type;
+pub const attributes = @import("vst/ivstrepresentation.zig").attributes;
+pub const attributes_function = @import("vst/ivstrepresentation.zig").attributes_function;
+pub const attributes_style = @import("vst/ivstrepresentation.zig").attributes_style;
+pub const attributes_flags = @import("vst/ivstrepresentation.zig").attributes_flags;
 
 pub const SpeakerArrangement = @import("vst/vstspeaker.zig").SpeakerArrangement;
 pub const Speaker = @import("vst/vstspeaker.zig").Speaker;
