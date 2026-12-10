@@ -24,6 +24,7 @@ comptime {
     _ = @import("vst/ivstparameterchanges.zig");
     _ = @import("vst/ivstparameterfunctionname.zig");
     _ = @import("vst/ivstphysicalui.zig");
+    _ = @import("vst/ivstpluginterfacesupport.zig");
     _ = @import("vst/ivstprocesscontext.zig");
     _ = @import("vst/vstspeaker.zig");
     _ = @import("vst/vsttypes.zig");

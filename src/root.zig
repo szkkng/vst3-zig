@@ -150,6 +150,8 @@ pub const PhysicalUIMap = @import("vst/ivstphysicalui.zig").PhysicalUIMap;
 pub const PhysicalUIMapList = @import("vst/ivstphysicalui.zig").PhysicalUIMapList;
 pub const INoteExpressionPhysicalUIMapping = @import("vst/ivstphysicalui.zig").INoteExpressionPhysicalUIMapping;
 
+pub const IPlugInterfaceSupport = @import("vst/ivstpluginterfacesupport.zig").IPlugInterfaceSupport;
+
 pub const FrameRate = @import("vst/ivstprocesscontext.zig").FrameRate;
 pub const Chord = @import("vst/ivstprocesscontext.zig").Chord;
 pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
