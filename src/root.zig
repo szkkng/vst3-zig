@@ -145,6 +145,11 @@ pub const IParameterChanges = @import("vst/ivstparameterchanges.zig").IParameter
 pub const function_name_type = @import("vst/ivstparameterfunctionname.zig").function_name_type;
 pub const IParameterFunctionName = @import("vst/ivstparameterfunctionname.zig").IParameterFunctionName;
 
+pub const PhysicalUITypeID = @import("vst/ivstphysicalui.zig").PhysicalUITypeID;
+pub const PhysicalUIMap = @import("vst/ivstphysicalui.zig").PhysicalUIMap;
+pub const PhysicalUIMapList = @import("vst/ivstphysicalui.zig").PhysicalUIMapList;
+pub const INoteExpressionPhysicalUIMapping = @import("vst/ivstphysicalui.zig").INoteExpressionPhysicalUIMapping;
+
 pub const FrameRate = @import("vst/ivstprocesscontext.zig").FrameRate;
 pub const Chord = @import("vst/ivstprocesscontext.zig").Chord;
 pub const ProcessContext = @import("vst/ivstprocesscontext.zig").ProcessContext;
