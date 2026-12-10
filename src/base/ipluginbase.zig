@@ -145,3 +145,5 @@ pub const IPluginFactory3 = extern struct {
 
     pub const iid = inlineUid(0x4555A2AB, 0xC1234E57, 0x9B122910, 0x36878931);
 };
+
+pub const GetFactoryProc = *const fn () callconv(plugin_api) ?*IPluginFactory;

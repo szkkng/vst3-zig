@@ -24,6 +24,7 @@ pub const PClassInfo2 = ipluginbase.PClassInfo2;
 pub const IPluginFactory2 = ipluginbase.IPluginFactory2;
 pub const PClassInfoW = ipluginbase.PClassInfoW;
 pub const IPluginFactory3 = ipluginbase.IPluginFactory3;
+pub const GetFactoryProc = ipluginbase.GetFactoryProc;
 
 const iplugincompatibility = @import("base/iplugincompatibility.zig");
 pub const plugin_compatibility_class = iplugincompatibility.plugin_compatibility_class;
