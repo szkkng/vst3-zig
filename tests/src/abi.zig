@@ -49,9 +49,16 @@ const TypePair = struct { c: type, zig: type };
 
 fn compare(comptime CType: type, comptime ZigType: type, comptime parents: []const TypePair) void {
     if (CType == ZigType) return;
+
+    // The binding follows the C++ SDK. These differences come from the C side:
+    // `char8` and `int8` are both `char`, which has no fixed sign.
     if (CType == c_char and (ZigType == u8 or ZigType == i8)) return;
+    // `char16_t` is defined as `int16_t`, but it is unsigned in C++.
+    // TODO: remove when fixed (https://github.com/steinbergmedia/vst3_c_api/issues/6).
     if (CType == i16 and ZigType == u16) return;
+    // Enums have no fixed underlying type, so the compiler may pick `unsigned int`.
     if (CType == c_uint and ZigType == i32) return;
+    // 32-bit Windows is not supported, so 4-byte packing is missing (https://github.com/steinbergmedia/vst3_c_api/issues/5).
     if (CType == vst3_c_api.Steinberg_Vst_Event and builtin.os.tag == .windows and @bitSizeOf(usize) != 64) return;
 
     const c = @typeInfo(CType);
