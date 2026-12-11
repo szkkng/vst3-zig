@@ -6,7 +6,7 @@ const FUnknown = @import("../base/funknown.zig").FUnknown;
 pub const IAutomationState = extern struct {
     vtable: *const VTable,
 
-    pub const States = bitpack struct(i32) {
+    pub const States = packed struct(i32) {
         read_state: bool = false,
         write_state: bool = false,
         _: u30 = 0,

@@ -5,7 +5,7 @@ pub const FrameRate = extern struct {
     frames_per_second: u32,
     flags: Flags,
 
-    pub const Flags = bitpack struct(u32) {
+    pub const Flags = packed struct(u32) {
         pull_down_rate: bool = false,
         drop_rate: bool = false,
         _: u30 = 0,
@@ -48,7 +48,7 @@ pub const ProcessContext = extern struct {
 
     samples_to_next_clock: i32,
 
-    pub const StatesAndFlags = bitpack struct(u32) {
+    pub const StatesAndFlags = packed struct(u32) {
         _0: u1 = 0,
         playing: bool = false,
         cycle_active: bool = false,

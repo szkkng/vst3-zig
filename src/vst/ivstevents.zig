@@ -89,7 +89,7 @@ pub const Event = extern struct {
         midi_cc_out: LegacyMIDICCOutEvent,
     },
 
-    pub const Flags = bitpack struct(u16) {
+    pub const Flags = packed struct(u16) {
         is_live: bool = false,
         _1: u13 = 0,
         user_reserved1: bool = false,

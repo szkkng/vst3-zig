@@ -28,7 +28,7 @@ pub const ParameterInfo = extern struct {
     unit_id: UnitID,
     flags: Flags,
 
-    pub const Flags = bitpack struct(i32) {
+    pub const Flags = packed struct(i32) {
         can_automate: bool = false,
         is_read_only: bool = false,
         is_wrap_around: bool = false,
@@ -47,7 +47,7 @@ pub const view_type = struct {
     pub const editor = "editor";
 };
 
-pub const RestartFlags = bitpack struct(i32) {
+pub const RestartFlags = packed struct(i32) {
     reload_component: bool = false,
     io_changed: bool = false,
     param_values_changed: bool = false,

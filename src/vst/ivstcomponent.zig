@@ -39,7 +39,7 @@ pub const BusInfo = extern struct {
     bus_type: BusType,
     flags: Flags,
 
-    pub const Flags = bitpack struct(u32) {
+    pub const Flags = packed struct(u32) {
         default_active: bool = false,
         is_control_voltage: bool = false,
         _: u30 = 0,

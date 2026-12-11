@@ -1,4 +1,4 @@
-pub const SpeakerArrangement = bitpack struct(u64) {
+pub const SpeakerArrangement = packed struct(u64) {
     l: bool = false,
     r: bool = false,
     c: bool = false,

@@ -90,7 +90,7 @@ pub const virtual_key_codes = struct {
     pub const vkey_first_ascii = 128;
 };
 
-pub const KeyModifier = bitpack struct(i16) {
+pub const KeyModifier = packed struct(i16) {
     shift_key: bool = false,
     alternate_key: bool = false,
     command_key: bool = false,

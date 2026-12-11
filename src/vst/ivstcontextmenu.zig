@@ -40,7 +40,7 @@ pub const IContextMenuItem = extern struct {
     tag: i32,
     flags: Flags,
 
-    pub const Flags = bitpack struct(i32) {
+    pub const Flags = packed struct(i32) {
         is_separator: bool = false,
         is_disabled: bool = false,
         is_checked: bool = false,

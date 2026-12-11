@@ -65,7 +65,7 @@ pub const plug_type = struct {
     pub const surround = "Surround";
 };
 
-pub const ComponentFlags = bitpack struct(u32) {
+pub const ComponentFlags = packed struct(u32) {
     distributable: bool = false,
     simple_mode_supported: bool = false,
     _: u30 = 0,
@@ -165,7 +165,7 @@ pub const IProcessContextRequirements = extern struct {
         getProcessContextRequirements: *const fn (this_interface: *anyopaque) callconv(plugin_api) Flags,
     };
 
-    pub const Flags = bitpack struct(u32) {
+    pub const Flags = packed struct(u32) {
         need_system_time: bool = false,
         need_continous_time_samples: bool = false,
         need_project_time_music: bool = false,

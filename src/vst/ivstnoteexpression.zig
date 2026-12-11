@@ -77,7 +77,7 @@ pub const NoteExpressionTypeInfo = extern struct {
     associated_parameter_id: ParamID,
     flags: Flags,
 
-    pub const Flags = bitpack struct(i32) {
+    pub const Flags = packed struct(i32) {
         is_bipolar: bool = false,
         is_one_shot: bool = false,
         is_absolute: bool = false,

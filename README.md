@@ -13,12 +13,12 @@ Not included:
 
 ## Setup
 
-Requires Zig 0.18.0-dev.
+Requires Zig 0.17.x.
 
 Add vst3-zig as a dependency:
 
 ```bash
-zig fetch --save git+https://github.com/szkkng/vst3-zig
+zig fetch --save git+https://github.com/szkkng/vst3-zig#zig-0.17.x
 ```
 
 Import the `vst3_zig` module in your `build.zig`:
@@ -27,10 +27,6 @@ Import the `vst3_zig` module in your `build.zig`:
 const vst3 = b.dependency("vst3_zig", .{});
 your_module.addImport("vst3", vst3.module("vst3_zig"));
 ```
-
-## Usage
-
-See the minimal gain example: [hello-vst3-zig](https://github.com/szkkng/hello-vst3-zig)
 
 ## License
 

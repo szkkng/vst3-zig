@@ -2,7 +2,7 @@ const builtin = @import("builtin");
 const std = @import("std");
 const vst3_c_api = @import("vst3_c_api");
 
-pub fn assertInterface(comptime CInterface: type, comptime c_iid: [16]c_char, comptime ZigInterface: type) void {
+pub fn assertInterface(comptime CInterface: type, comptime c_iid: [16]u8, comptime ZigInterface: type) void {
     assertCompatible(CInterface, ZigInterface);
 
     const CVTable = std.meta.Child(@FieldType(CInterface, "lpVtbl"));
@@ -17,10 +17,9 @@ pub fn assertInterface(comptime CInterface: type, comptime c_iid: [16]c_char, co
     assertUid(c_iid, ZigInterface.iid);
 }
 
-fn assertUid(comptime c_uid: [16]c_char, comptime uid: [16]u8) void {
-    const expected: [16]u8 = @bitCast(c_uid);
-    if (!std.mem.eql(u8, &expected, &uid)) {
-        @compileError(std.fmt.comptimePrint("expected {x}, found {x}", .{ expected, uid }));
+fn assertUid(comptime c_uid: [16]u8, comptime uid: [16]u8) void {
+    if (!std.mem.eql(u8, &c_uid, &uid)) {
+        @compileError(std.fmt.comptimePrint("expected {x}, found {x}", .{ c_uid, uid }));
     }
 }
 
@@ -30,12 +29,11 @@ pub fn assertEqual(comptime expected: anytype, comptime actual: anytype) void {
     }
 }
 
-pub fn assertEqualStrings(comptime expected: [*c]const c_char, comptime actual: [:0]const u8) void {
+pub fn assertEqualStrings(comptime expected: [*c]const u8, comptime actual: [:0]const u8) void {
     @setEvalBranchQuota(100_000);
-    const c_string = std.mem.span(expected);
-    const string: [c_string.len:0]u8 = @bitCast(c_string[0..c_string.len].*);
-    if (!std.mem.eql(u8, &string, actual)) {
-        @compileError(std.fmt.comptimePrint("expected \"{s}\", found \"{s}\"", .{ &string, actual }));
+    const string = std.mem.span(expected);
+    if (!std.mem.eql(u8, string, actual)) {
+        @compileError(std.fmt.comptimePrint("expected \"{s}\", found \"{s}\"", .{ string, actual }));
     }
 }
 
@@ -52,8 +50,8 @@ fn compare(comptime CType: type, comptime ZigType: type, comptime parents: []con
     if (CType == ZigType) return;
 
     // The binding follows the C++ SDK. These differences come from the C side:
-    // `char8` and `int8` are both `char`, which has no fixed sign.
-    if (CType == c_char and (ZigType == u8 or ZigType == i8)) return;
+    // `int8` is `char`, which translate-c turns into `u8`.
+    if (CType == u8 and ZigType == i8) return;
     // `char16_t` is defined as `int16_t`, but it is unsigned in C++.
     // TODO: remove when fixed (https://github.com/steinbergmedia/vst3_c_api/issues/6).
     if (CType == i16 and ZigType == u16) return;

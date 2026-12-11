@@ -25,7 +25,7 @@ pub const PFactoryInfo = extern struct {
     email: [email_size]u8,
     flags: Flags,
 
-    pub const Flags = bitpack struct(i32) {
+    pub const Flags = packed struct(i32) {
         classes_discardable: bool = false,
         license_check: bool = false,
         _2: u1 = 0,
