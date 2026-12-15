@@ -7,10 +7,11 @@ pub fn build(b: *std.Build) void {
     const test_step = b.step("test", "Check the VST3 ABI for every supported target");
     for (targets) |query| {
         const target = b.resolveTargetQuery(query);
-        const translator: Translator = .init(b.dependency("translate_c", .{}), .{
+        const translator: Translator = .init(b, b.dependency("translate_c", .{}), .{
             .c_source_file = b.dependency("vst3_c_api", .{}).path("vst3_c_api.h"),
             .target = target,
             .optimize = optimize,
+            .char_signedness = null,
         });
         const tests = b.addTest(.{
             .root_module = b.createModule(.{
